@@ -131,6 +131,29 @@ Para el proyecto WebApi se instalaran los paquetes
 
 </details>
 
+<details>
+<summary><b>Construcción del DbContext</b></summary>
+
+![Paquetes de Entity Framework Core para SQL Server](./image.png)
+
+```bash
+ namespace CentroSantoTomas.Infrastructure.Data
+{
+	public class SantoTomasDbContext : DbContext
+	{
+		public SantoTomasDbContext(DbContextOptions<SantoTomasDbContext> options)
+			: base(options)
+		{
+
+		}
+	}
+}
+ ```
+
+ </details>
+
+
+
 
 
 
