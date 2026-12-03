@@ -35,9 +35,6 @@ que agrupa los cuatro proyectos del backend.
 | Carpeta                           | Responsabilidad prevista                    |
 | ----------------------------------| ------------------------------------------- |
 | `CentroSantoTomas.Domain`         | Definir las entidades y reglas del colegio. |
-| -------------------------         | ------------------------------------------- |
 | `CentroSantoTomas.Application`    | Coordinar tareas del sistema, como consultar el estado de cuenta de un alumno. |
-| --------------------------------- | ------------------------------------------- |
 | `CentroSantoTomas.Infrastructure` | Implementar el acceso a la base de datos. |
-| --------------------------------- | ------------------------------------------- |
 | `CentroSantoTomas.WebApi`         | Recibir solicitudes HTTP y devolver respuestas al cliente. |
