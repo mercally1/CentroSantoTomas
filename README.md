@@ -41,6 +41,7 @@ que agrupa los cuatro proyectos del backend.
 
 ## Sistema de carpetas 
 
+```text
 CentroSantoTomas/
 ├── CentroSantoTomas.Application/
 │   └── Dtos.cs
@@ -56,6 +57,7 @@ CentroSantoTomas/
 ├── CentroSantoTomas.WebApi/
 │   └── Program.cs
 └── README.md
+```
 
 ## Dependencias entre proyectos
 
