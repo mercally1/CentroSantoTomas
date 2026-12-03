@@ -1,1 +1,6 @@
-<Solution />
+<Solution>
+  <Project Path="CentroSantoTomas.Application/CentroSantoTomas.Application.csproj" />
+  <Project Path="CentroSantoTomas.Domain/CentroSantoTomas.Domain.csproj" />
+  <Project Path="CentroSantoTomas.Infrastructure/CentroSantoTomas.Infrastructure.csproj" />
+  <Project Path="CentroSantoTomas.WebApi/CentroSantoTomas.WebApi.csproj" />
+</Solution>
