@@ -115,7 +115,7 @@ Para el proyecto Infrastructure se instalaran los paquetes
 
  ## Proyecto de WebApi
 
-Para el proyecto Infrastructure se instalaran los paquetes 
+Para el proyecto WebApi se instalaran los paquetes 
 
 ```bash
  Swashbuckle.AspNetCore.Swagger
