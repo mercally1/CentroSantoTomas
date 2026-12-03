@@ -77,5 +77,61 @@ flowchart LR
 
 </details>
 
+<details>
+<summary><b>Instalación de los paquetes nugets</b></summary>
+
+## Proyecto de Application
+
+Para el proyecto Application se instalaran los paquetes 
+
+```bash
+ Microsoft.Extensions.DependencyInjection
+```
+
+ ```bash
+ AutoMapper
+ ```
+
+## Proyecto de Infrastructure
+
+Para el proyecto Infrastructure se instalaran los paquetes 
+
+```bash
+ Microsoft.EntityFrameworkCore
+```
+
+ ```bash
+ Microsoft.EntityFrameworkCore.Design
+ ```
+
+```bash
+ Microsoft.EntityFrameworkCore.Tools
+ ```
+
+```bash
+ Microsoft.EntityFrameworkCore.SqlServer  
+ ```
+ Este ultimo va a depender de la base de datos que desea utilizar,
+
+ ## Proyecto de WebApi
+
+Para el proyecto Infrastructure se instalaran los paquetes 
+
+```bash
+ Swashbuckle.AspNetCore.Swagger
+```
+
+ ```bash
+ Swashbuckle.AspNetCore.SwaggerGen
+ ```
+
+```bash
+ Swashbuckle.AspNetCore.SwaggerUI 
+ ```
+
+</details>
+
+
+
 
 
