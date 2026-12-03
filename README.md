@@ -182,6 +182,29 @@ app.UseSwaggerUI();
  ![comprobacion ](./image-1.png)
 </details>
 
+<details>
+<summary><b>Entity y Dtos</b></summary>
+
+## Class: Alumnos
+
+```bash
+ Alumnos.cs
+ ```
+ ## Dto: AlumnosDto
+ ```bash
+ AlumnosDto
+ ```
+ ## Dto: AlumnosCreateDto
+
+ ```bash
+ AlumnosCreateDto
+ ```
+ ## Dto: AlumnosUpdateDto
+ ```bash
+ AlumnosUpdteDto
+ ```
+</details>
+
 
 
 
