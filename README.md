@@ -152,6 +152,25 @@ Para el proyecto WebApi se instalaran los paquetes
 
  </details>
 
+ <details>
+<summary><b>Registrar Swagger</b></summary>
+
+
+
+```bash
+ //Registrando Swagger
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+var app = builder.Build();
+
+app.UseSwagger();
+app.UseSwaggerUI();
+
+ ```
+
+ </details>
+
 
 
 
