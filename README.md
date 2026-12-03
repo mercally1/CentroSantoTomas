@@ -11,3 +11,32 @@ dotnet build CentroSantoTomas.slnx
 
 Este comando compila los cuatro proyectos de la solución: Application, Domain,
 Infrastructure y WebApi.
+
+## Ejecutar la API
+
+Desde la carpeta que contiene `CentroSantoTomas.slnx`, ejecuta:
+
+```bash
+dotnet run --project CentroSantoTomas.WebApi
+```
+
+Mantén la terminal abierta. Copia la dirección que aparece junto a
+`Now listening on`, pégala en el navegador y añade `/weatherforecast` al final.
+
+La respuesta esperada es una lista de cinco pronósticos de ejemplo en formato JSON.
+
+Para detener la API, presiona `Ctrl + C` en la terminal.
+
+## Estructura del proyecto
+
+En la carpeta principal se encuentra `CentroSantoTomas.slnx`, la solución
+que agrupa los cuatro proyectos del backend.
+
+| Carpeta                   | Responsabilidad prevista                    |
+| ------------------------- | ------------------------------------------- |
+| `CentroSantoTomas.Domain` | Definir las entidades y reglas del colegio. |
+
+| `CentroSantoTomas.Application` | Coordinar tareas del sistema, como consultar el estado de cuenta de un alumno. |
+|
+| `CentroSantoTomas.Infrastructure` | Implementar el acceso a la base de datos. |
+| `CentroSantoTomas.WebApi` | Recibir solicitudes HTTP y devolver respuestas al cliente. |
