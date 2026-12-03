@@ -38,3 +38,36 @@ que agrupa los cuatro proyectos del backend.
 | `CentroSantoTomas.Application`    | Coordinar tareas del sistema, como consultar el estado de cuenta de un alumno. |
 | `CentroSantoTomas.Infrastructure` | Implementar el acceso a la base de datos. |
 | `CentroSantoTomas.WebApi`         | Recibir solicitudes HTTP y devolver respuestas al cliente. |
+
+## Sistema de carpetas 
+
+CentroSantoTomas/
+├── CentroSantoTomas.Application/
+│   └── Dtos.cs
+│   └── Interfaces.cs
+│       └── Repositories.cs
+│       └── Services.cs
+│   └── Services.cs
+├── CentroSantoTomas.Domain/
+│   └── Entities.cs
+├── CentroSantoTomas.Infrastructure/
+│   └── Data.cs
+│   └── Repositories.cs
+├── CentroSantoTomas.WebApi/
+│   └── Program.cs
+└── README.md
+
+## Dependencias entre proyectos
+
+Cada flecha apunta al proyecto del que depende el proyecto de origen. 
+
+```mermaid
+flowchart LR
+    WebApi -->|depende de| Application
+    WebApi -->|depende de| Infrastructure
+    Infrastructure -->|depende de| Application
+    Application -->|depende de| Domain
+```
+
+
+
