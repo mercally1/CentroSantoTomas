@@ -177,6 +177,11 @@ app.UseSwaggerUI();
 
  </details>
 
+<details>
+<summary><b>Comprobacion del configuracion</b></summary>
+ ![comprobacion ](./image-1.png)
+</details>
+
 
 
 
