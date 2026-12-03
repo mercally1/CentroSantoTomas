@@ -153,12 +153,19 @@ Para el proyecto WebApi se instalaran los paquetes
  </details>
 
  <details>
-<summary><b>Registrar Swagger</b></summary>
+<summary><b>Registrar Swagger y la inyeccion de Dependencias</b></summary>
 
+```bash 
+var builder = WebApplication.CreateBuilder(args);
 
+// Add services to the container.
+builder.Services.AddControllers();
 
-```bash
- //Registrando Swagger
+builder.Services.AddApplicationDependencies();
+
+builder.Services.AddInfrastructureDependencies();
+
+//Registrando Swagger
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -166,7 +173,6 @@ var app = builder.Build();
 
 app.UseSwagger();
 app.UseSwaggerUI();
-
  ```
 
  </details>

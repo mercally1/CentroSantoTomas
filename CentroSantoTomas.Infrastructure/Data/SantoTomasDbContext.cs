@@ -1,10 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Microsoft.EntityFrameworkCore;
 
 namespace CentroSantoTomas.Infrastructure.Data
 {
-	internal class SantoTomasDbComtext
+	public class SantoTomasDbContext : DbContext
 	{
+		public SantoTomasDbContext(DbContextOptions<SantoTomasDbContext> options)
+			: base(options)
+		{
+
+		}
 	}
 }

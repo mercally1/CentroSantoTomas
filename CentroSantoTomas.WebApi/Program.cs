@@ -1,6 +1,14 @@
+using CentroSantoTomas.Application;
+using CentroSantoTomas.Infrastructure;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+builder.Services.AddControllers();
+
+builder.Services.AddApplicationDependencies();
+
+builder.Services.AddInfrastructureDependencies();
 
 //Registrando Swagger
 builder.Services.AddEndpointsApiExplorer();
