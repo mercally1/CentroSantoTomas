@@ -1,17 +1,16 @@
 ﻿using CentroSantoTomas.Application.Dtos;
-using CentroSantoTomas.Domain.Entities;
 
 namespace CentroSantoTomas.Application.Interfaces.Services
 {
 	public interface IAlumnoService
 	{
-		Task<IEnumerable<Alumno>> GetAllAlumnosAsync();
+		Task<IEnumerable<AlumnoDto>> GetAllAlumnosAsync();
 
 		Task<AlumnoDto> GetAlumnoById(int id);
 
 	    Task<AlumnoCreateDto> CreateAlumnoAsync(AlumnoDto alumnoDto);
 
-		Task<bool> UpdateAlumnoAsync(int id, AlumnoDto alumnoDto);
+		Task<bool> UpdateAlumnoAsync(int id, AlumnoUpdateDto alumnoUpdateDto);
 
 		Task<bool> DeleteAlumnoAsync(int id);
 	}

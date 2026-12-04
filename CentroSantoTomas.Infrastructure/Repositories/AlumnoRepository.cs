@@ -12,7 +12,7 @@ namespace CentroSantoTomas.Infrastructure.Repositories
 			return await context.Alumnos.ToListAsync();
 		}
 
-		public async Task<Alumno?> GetByIdAsync(int id)
+		public async Task<Alumno?> GetAlumnoById(int id)
 		{
 			return await context.Alumnos.FirstOrDefaultAsync(a => a.IdAlumno == id);
 			
