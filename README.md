@@ -214,6 +214,58 @@ app.UseSwaggerUI();
 ![migration](./images/dbc.png)
 </details>
 
+<details><summary><b>Construcción de los repositorios(Interfaz y Clase)</b></summary>
+
+## IAlumnoRepository y AlumnoRepository
+
+![Interface para AlumnoRepository](./images/IAlumnoRepository.png)
+
+![Inplementacion de la interface](./images/AlumnoRepository.png)
+
+</details>
+
+<details><summary><b>Construcción de los servicios(Interfaz y Clase)</b></summary>
+
+## IAlumnoService y AlumnoService
+
+![Interface para AlumnoService](./images/IAlumnoService.png)
+
+![Inplementacion de la interface](./images/AlumnoService.png)
+
+</details>
+
+<details><summary><b>Construcción de UnitOfWork</b></summary>
+
+## IUnitOfWork y AlumnoUnitOfWork
+
+![Interface para UnitOfWork](./images/IUnitOfWork.png)
+
+![Inplementacion de la interface](./images/UnitOfWork.png)
+
+</details>
+
+<details><summary><b>Construcción del Profile</b></summary>
+
+## AlumnoProfile
+
+![Interface para AlumnoRepository](./images/AlumnoProfile.png)
+
+</details>
+
+<details><summary><b>Inyeccion de Depencia </b></summary>
+
+## Inyectando Repository
+
+![Inyectando los Repositorios](./images/InDepReposi.png)
+
+## Inyectando Services
+
+![Inyectando los services](./images/IndeSer.png)
+
+</details>
+
+
+
 
 
 
