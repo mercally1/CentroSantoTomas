@@ -56,6 +56,7 @@ CentroSantoTomas/
 │   └── Entities.cs
 ├── CentroSantoTomas.Infrastructure/
 │   └── Data.cs
+│   └── Migrations.cs
 │   └── Repositories.cs
 ├── CentroSantoTomas.WebApi/
 │   └── Program.cs
@@ -134,7 +135,7 @@ Para el proyecto WebApi se instalaran los paquetes
 <details>
 <summary><b>Construcción del DbContext</b></summary>
 
-![Paquetes de Entity Framework Core para SQL Server](./image.png)
+![Paquetes de Entity Framework Core para SQL Server](./images/image.png)
 
 ```bash
  namespace CentroSantoTomas.Infrastructure.Data
@@ -179,7 +180,8 @@ app.UseSwaggerUI();
 
 <details>
 <summary><b>Comprobacion del configuracion</b></summary>
- ![comprobacion ](./image-1.png)
+
+ ![comprobacion](./images/image-1.png)
 </details>
 
 <details>
@@ -204,6 +206,16 @@ app.UseSwaggerUI();
  AlumnosUpdteDto
  ```
 </details>
+
+</details><summary><b>Creacion de la Migraciones</b></summary>
+
+![First Migration](./images/firstMigrations.png)
+
+![migration](./images/dbc.png)
+</details>
+
+
+
 
 
 

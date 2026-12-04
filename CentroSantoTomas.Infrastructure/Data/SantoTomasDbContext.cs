@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using CentroSantoTomas.Domain.Entities;
+using Microsoft.EntityFrameworkCore;
 
 namespace CentroSantoTomas.Infrastructure.Data
 {
@@ -9,5 +10,7 @@ namespace CentroSantoTomas.Infrastructure.Data
 		{
 
 		}
+
+		public DbSet<Alumno> Alumnos { get; set; }
 	}
 }
