@@ -7,7 +7,7 @@ namespace CentroSantoTomas.Infrastructure.Repositories
 {
 	public class AlumnoRepository(SantoTomasDbContext context) : IAlumnoRepository
 	{
-		public async Task<IEnumerable<Alumno>> GetAllAsync()
+		public async Task<IEnumerable<Alumno>> GetAllAlumnosAsync()
 		{ 
 			return await context.Alumnos.ToListAsync();
 		}
@@ -15,7 +15,6 @@ namespace CentroSantoTomas.Infrastructure.Repositories
 		public async Task<Alumno?> GetAlumnoById(int id)
 		{
 			return await context.Alumnos.FirstOrDefaultAsync(a => a.IdAlumno == id);
-			
 		}
 
 		public async Task AddAsync(Alumno alumno)

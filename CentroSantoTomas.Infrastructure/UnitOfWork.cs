@@ -1,7 +1,7 @@
 ﻿using CentroSantoTomas.Application.Interfaces.UnitOfWork;
 using CentroSantoTomas.Infrastructure.Data;
 
-namespace CentroSantoTomas.Infrastructure.UnitOfWork
+namespace CentroSantoTomas.Infrastructure
 {
 	public class UnitOfWork(SantoTomasDbContext context) : IUnitOfWork
 	{

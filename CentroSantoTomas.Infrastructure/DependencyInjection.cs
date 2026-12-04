@@ -1,4 +1,7 @@
-﻿using CentroSantoTomas.Infrastructure.Data;
+﻿using CentroSantoTomas.Application.Interfaces.Repositories;
+using CentroSantoTomas.Application.Interfaces.UnitOfWork;
+using CentroSantoTomas.Infrastructure.Data;
+using CentroSantoTomas.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -17,6 +20,11 @@ namespace CentroSantoTomas.Infrastructure
 			{
 				options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));
 			});
+
+			services.AddScoped<IAlumnoRepository, AlumnoRepository>();
+
+			services.AddScoped<IUnitOfWork, UnitOfWork>();
+
 			return services;
 		}
 	}
