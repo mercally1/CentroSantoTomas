@@ -207,7 +207,7 @@ app.UseSwaggerUI();
  ```
 </details>
 
-</details><summary><b>Creacion de la Migraciones</b></summary>
+<details><summary><b>Creacion de la Migraciones</b></summary>
 
 ![First Migration](./images/firstMigrations.png)
 
