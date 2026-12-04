@@ -1,7 +1,4 @@
 ﻿using CentroSantoTomas.Domain.Entities;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace CentroSantoTomas.Application.Interfaces.Repositories
 {
@@ -16,5 +13,6 @@ namespace CentroSantoTomas.Application.Interfaces.Repositories
 		Task UpdateAsync(Alumno alumno);
 
 		Task DeleteAsync(Alumno alumno);
+		Task GetAllAlumnosAsync();
 	}
 }

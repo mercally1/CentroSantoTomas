@@ -1,0 +1,16 @@
+﻿using AutoMapper;
+using CentroSantoTomas.Application.Dtos;
+using CentroSantoTomas.Domain.Entities;
+
+namespace CentroSantoTomas.Application.Mappings
+{
+	public class AlumnoProfile : Profile
+	{
+		public AlumnoProfile()
+		{
+			CreateMap<Alumno, AlumnoDto>();
+			CreateMap<AlumnoCreateDto, Alumno>();
+			CreateMap<AlumnoUpdateDto, Alumno>();
+		}
+	}
+}
