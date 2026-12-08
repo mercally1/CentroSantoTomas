@@ -6,7 +6,7 @@ namespace CentroSantoTomas.Application.Interfaces.Services
 	{
 		Task<IEnumerable<AlumnoDto>> GetAllAlumnosAsync();
 
-		Task<AlumnoDto> GetAlumnoById(int id);
+		Task<AlumnoDto> GetAlumnoByIdAsync(int id);
 
 	    Task<AlumnoDto> CreateAlumnoAsync(AlumnoCreateDto alumnoDto);
 

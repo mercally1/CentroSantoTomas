@@ -8,7 +8,7 @@ using CentroSantoTomas.Domain.Entities;
 
 namespace CentroSantoTomas.Application.Services
 {
-	public class AlumnoService(IUnitOfWork unitOfWork, IAlumnoRepository alumnoRepository, IMapper mapper) : IAlumnoService
+	public class AlumnoService(IUnitOfWork unitOfWork, IAlumnoRepository alumnoRepository) : IAlumnoService
 	{
 		public async Task<IEnumerable<AlumnoDto>> GetAllAlumnosAsync()
 		{
@@ -17,7 +17,7 @@ namespace CentroSantoTomas.Application.Services
 			return alumnos.Select(alumno => AlumnoMapper.ToDto(alumno)).ToList();		
 		}
 
-		public async Task<AlumnoDto> GetAlumnoById(int id)
+		public async Task<AlumnoDto> GetAlumnoByIdAsync(int id)
 		{
 			var alumno = await alumnoRepository.GetAlumnoById(id);
 			if (alumno == null)
