@@ -248,7 +248,7 @@ app.UseSwaggerUI();
 
 ## AlumnoProfile
 
-![Interface para AlumnoRepository](./images/AlumnoProfile.png)
+![Interface para AlumnoRepository](./images/mappinManual.png)
 
 </details>
 
@@ -261,6 +261,42 @@ app.UseSwaggerUI();
 ## Inyectando Services
 
 ![Inyectando los services](./images/IndeSer.png)
+
+</details>
+
+<details><summary><b>Construccion del Controller </b></summary>
+
+## AlumnoControlador
+
+![Controlador](./images/controlador.png)
+
+</details>
+
+<details><summary><b>Respuestas con postman </b></summary>
+
+## Crear Alummnos
+
+![Create Student](./images/PostAlumno.png)
+
+## Consultar todos los alumnos
+
+![Get all Students](./images/GetAlumno.png)
+
+## Consultar uno de los alumnos
+
+![Get by id](./images/GetbyId.png)
+
+## Modificar uno de los alumnos 
+
+![modify student](./images/Put.png)
+
+## Eliminar uno de los alumnos
+
+![delete student](./images/dae.png)
+
+## Vista en la base de datos 
+
+![Data base](./images/ViewDb.png)
 
 </details>
 
