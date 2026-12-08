@@ -3,6 +3,7 @@ using CentroSantoTomas.Application.Dtos;
 using CentroSantoTomas.Application.Interfaces.Repositories;
 using CentroSantoTomas.Application.Interfaces.Services;
 using CentroSantoTomas.Application.Interfaces.UnitOfWork;
+using CentroSantoTomas.Application.Mappings;
 using CentroSantoTomas.Domain.Entities;
 
 namespace CentroSantoTomas.Application.Services
@@ -12,7 +13,8 @@ namespace CentroSantoTomas.Application.Services
 		public async Task<IEnumerable<AlumnoDto>> GetAllAlumnosAsync()
 		{
 			var alumnos = await alumnoRepository.GetAllAlumnosAsync();
-			return mapper.Map<IEnumerable<AlumnoDto>>(alumnos);
+			//return mapper.Map<IEnumerable<AlumnoDto>>(alumnos);
+			return alumnos.Select(alumno => AlumnoMapper.ToDto(alumno)).ToList();		
 		}
 
 		public async Task<AlumnoDto> GetAlumnoById(int id)
@@ -20,19 +22,19 @@ namespace CentroSantoTomas.Application.Services
 			var alumno = await alumnoRepository.GetAlumnoById(id);
 			if (alumno == null)
 				return null;
-			return mapper.Map<AlumnoDto>(id);
+			return AlumnoMapper.ToDto(alumno);
 		}
 
-		public async Task<AlumnoCreateDto> CreateAlumnoAsync(AlumnoDto alumnoDto)
+		public async Task<AlumnoDto> CreateAlumnoAsync(AlumnoCreateDto alumnoDto)
 		{
-			var newAlumno = mapper.Map<Alumno>(alumnoDto);
+			var newAlumno = AlumnoMapper.ToEntity(alumnoDto);
 			await alumnoRepository.AddAsync(newAlumno);
 
 			var result = await unitOfWork.SaveChangesAsync();
 			if(result <= 0)
 				throw new Exception("Error al crear el alumno");
 
-			return mapper.Map<AlumnoCreateDto>(newAlumno);
+			return AlumnoMapper.ToDto(newAlumno);
 		}
 
 		public async Task<bool> UpdateAlumnoAsync(int id, AlumnoUpdateDto alumnoUpdateDto)
@@ -41,9 +43,7 @@ namespace CentroSantoTomas.Application.Services
 			if (alumno == null)
 				return false;
 
-			mapper.Map(alumnoUpdateDto, alumno);
-			
-			alumno.DateUpdatedAt = DateTime.UtcNow;
+			AlumnoMapper.UpdateFromDto(alumnoUpdateDto, alumno);
 			await alumnoRepository.UpdateAsync(alumno);
 			var result = await unitOfWork.SaveChangesAsync();
 

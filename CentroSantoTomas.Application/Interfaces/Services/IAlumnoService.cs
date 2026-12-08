@@ -8,7 +8,7 @@ namespace CentroSantoTomas.Application.Interfaces.Services
 
 		Task<AlumnoDto> GetAlumnoById(int id);
 
-	    Task<AlumnoCreateDto> CreateAlumnoAsync(AlumnoDto alumnoDto);
+	    Task<AlumnoDto> CreateAlumnoAsync(AlumnoCreateDto alumnoDto);
 
 		Task<bool> UpdateAlumnoAsync(int id, AlumnoUpdateDto alumnoUpdateDto);
 
