@@ -22,12 +22,25 @@ builder.Services.AddInfrastructureDependencies(builder.Configuration);
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+builder.Services.AddCors(options =>
+{
+	options.AddPolicy("AngularLocal", policy =>
+	{
+		policy.WithOrigins("http://localhost:4200")
+			  .AllowAnyHeader()
+			  .AllowAnyMethod();
+	});
+});
+
 var app = builder.Build();
 
 app.UseSwagger();
 app.UseSwaggerUI();
 
-// Configure the HTTP request pipeline.
+// Configure the HTTP request pipeline.				
+app.UseRouting();
+
+app.UseCors("AngularLocal");
 
 app.UseAuthorization();
 

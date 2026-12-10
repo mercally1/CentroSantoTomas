@@ -1,0 +1,14 @@
+import { HttpClient } from "@angular/common/http";
+import { inject, Injectable } from "@angular/core";
+import { Observable } from "rxjs";
+import { Alumno } from "../models/alumno.model";
+
+@Injectable({ providedIn: 'root'})
+export class AlumnoService {
+    private readonly http = inject(HttpClient);
+    private readonly apiUrl = 'http://localhost:5191/api/alumno/';
+
+    obtenerTodos(): Observable<Alumno[]> {
+        return this.http.get<Alumno[]>(this.apiUrl)
+    }
+}
