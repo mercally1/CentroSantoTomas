@@ -11,4 +11,8 @@ export class AlumnoService {
     obtenerTodos(): Observable<Alumno[]> {
         return this.http.get<Alumno[]>(this.apiUrl)
     }
+
+    obtenerPorId(id: number): Observable<Alumno> {
+        return this.http.get<Alumno>(`${this.apiUrl}${id}`)
+    }
 }
