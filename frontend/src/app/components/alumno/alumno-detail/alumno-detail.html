@@ -1,1 +1,29 @@
-<p>alumno-detail works!</p>
+ <main class="container py-4">
+  <a routerLink="/" class="btn btn-outline-secondary mb-3">
+    ← Volver al listado
+  </a>
+
+  <h1 class="h3 mb-3">Detalle del alumno</h1>
+
+  @if (detalle$ | async; as detalle) {
+    @if (detalle.alumno; as alumno) {
+      <article class="card mx-auto">
+        <div class="card-body">
+          <h2 class="h4">{{ alumno.firstName }} {{ alumno.lastName }}</h2>
+
+          <dl class="mb-0">
+            <dt>ID del alumno</dt>
+            <dd>{{ alumno.idAlumno }}</dd>
+
+            <dt>Grado</dt>
+            <dd class="mb-0">{{ alumno.grade }}</dd>
+          </dl>
+        </div>
+      </article>
+    } @else {
+      <p class="alert alert-warning" role="alert">{{ detalle.error }}</p>
+    }
+  } @else {
+    <p>Cargando alumno…</p>
+  }
+</main>

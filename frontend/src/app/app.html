@@ -29,17 +29,29 @@
       <td>{{ alumno.grade }}</td>
       <td>
   <div class="d-flex gap-2">
-    <button
+    <div>
+      <a
+  class="btn btn-outline-primary btn-sm"
+  [routerLink]="['/alumnos', alumno.idAlumno]">
+  Ver
+</a>
+    </div>
+
+    <div>
+      <button
       type="button"
       class="btn btn-primary btn-sm">      
       Editar
     </button>
-
-    <button
+    </div>
+    
+    <div>
+      <button
       type="button"
       class="btn btn-outline-danger btn-sm">
       Eliminar
     </button>
+    </div>
   </div>
 </td>
     </tr>
