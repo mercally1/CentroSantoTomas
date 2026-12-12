@@ -1,0 +1,58 @@
+<main>
+    <h1 >Alumnos de Santo Tomás</h1>
+    <div>
+    <button type="button" class="btn-create btn btn-primary mb-3">
+      Nuevo alumno
+    </button>
+    </div>
+    <div class="table-alumno">      
+      <table class="table table-hover align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th class="idAlumno" scope="row" >IdAlumno</th>
+            <th class="firstname">Nombre</th>
+            <th class="lastname">Apellido</th>
+            <th class="actions">Acciones</th>
+          </tr>
+        </thead>
+        @for (alumno of (alumnos$ | async); track alumno.idAlumno) {
+      <tbody>
+        <tr class="fila-alumno">
+          <th scope="row">{{alumno.idAlumno}}</th>
+          <td>{{ alumno.firstName }}</td>
+          <td>{{ alumno.lastName }}</td>
+    <td>
+      <div class="acciones d-flex gap-2">
+          <button
+      class="btn btn-primary btn-sm"
+      (click)="mostrarDetalle(alumno.idAlumno)">
+      {{alumnoSeleccionado() === alumno.idAlumno
+      ? 'Ocultar' : 'Ver'}}
+          </button>
+       
+          <button
+          type="button"
+          class="btn btn-primary btn-sm">      
+          Editar
+        </button>
+        
+          <button
+          type="button"
+          class="btn btn-outline-danger btn-sm">
+          Eliminar
+        </button>
+      </div>
+    </td>
+        </tr>
+        @if (alumnoSeleccionado() === alumno.idAlumno){
+          <tr class="fila-detalle">
+        <td colspan="5">
+          <app-alumno-detail
+            [alumnoFila]="alumno" />
+        </td>
+      </tr>
+       } 
+      }
+</table>
+</div>
+</main>

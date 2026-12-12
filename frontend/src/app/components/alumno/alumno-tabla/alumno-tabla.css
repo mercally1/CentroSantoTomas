@@ -1,0 +1,54 @@
+:root{
+    margin: 0;
+    padding: 0;
+}
+
+h1{
+    margin-left: 380px;
+}
+
+.btn-create{    
+    margin-left: 50px;
+}
+
+.table-alumno{
+    padding-left: 50px;
+    padding-right: 50px;
+    width: 105%;
+}
+
+.fila-alumno {
+    height: 25px;
+}
+
+.fila-alumno > td,
+.fila-alumno > th {
+    padding: 4px 10px;
+    vertical-align: middle;
+}
+
+.idAlumno {
+    width: 100px;
+}
+
+.firstname {
+    width: 350px;
+}
+
+.lastname {
+    width: 300px;
+}
+
+.acciones {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 30px;
+}
+
+.acciones button {
+    width: 100px;
+    height: 35px;
+    font-size: 14px;
+    padding: 5px;
+}

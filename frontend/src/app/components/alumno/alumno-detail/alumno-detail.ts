@@ -1,9 +1,10 @@
 import { AsyncPipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, inject } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, map, of, switchMap } from 'rxjs';
 import { AlumnoService } from '../../../services/alumno.service';
+import { Alumno } from '../../../models/alumno.model';
 
 @Component({
   selector: 'app-alumno-detail',
@@ -14,6 +15,7 @@ import { AlumnoService } from '../../../services/alumno.service';
 export class AlumnoDetail {
   private readonly route = inject(ActivatedRoute);
   private readonly alumnoService = inject(AlumnoService);
+  readonly alumnoFila = input<Alumno>()
 
   protected readonly detalle$ = this.route.paramMap.pipe(
     switchMap(params => {

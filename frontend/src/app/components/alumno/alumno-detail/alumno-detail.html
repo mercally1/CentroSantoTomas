@@ -1,14 +1,14 @@
  <main class="container py-4">
-    <div class="backbottom">
-      <a routerLink="/" class="btn btn-outline-secondary mb-3">
-        ← Volver al listado
-      </a>
-    </div>
+    
   <div class="tittle-detail">
     <h1 class="h3 mb-3">Detalle del alumno</h1>
   </div>
   
-    @if (detalle$ | async; as detalle) {
+  @let detalle = alumnoFila()
+  ? { alumno: alumnoFila(), error: '' }
+  : (detalle$ | async);
+  
+    @if (detalle) {
       @if (detalle.alumno; as alumno) {
         <article class="card">
           <div class="card-body">

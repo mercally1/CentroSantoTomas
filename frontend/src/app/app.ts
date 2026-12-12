@@ -1,15 +1,10 @@
-import { Component, signal, inject } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
-import { AsyncPipe } from '@angular/common';
-import { AlumnoService } from './services/alumno.service';
+import { Component } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 @Component({
-  imports: [RouterOutlet, AsyncPipe, RouterLink],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
-export class App {
-  protected readonly title = signal('santo-tomas-web');
-  protected readonly alumnos$ = inject(AlumnoService).obtenerTodos();
-}
+export class App {}
