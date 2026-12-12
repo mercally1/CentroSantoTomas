@@ -1,5 +1,14 @@
 main {
-    text-align: center;
+    margin-left: 315px;
+}
+
+
+.backbottom {
+    margin-left: 110px;
+}
+
+.tittle-detail {
+    margin-left: 70px;
 }
 
 .card-body{

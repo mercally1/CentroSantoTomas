@@ -1,65 +1,76 @@
-<h1 >Alumnos de Santo Tomás</h1>
-<div>
-<button type="button" class="btn-create btn btn-primary mb-3">
-  Nuevo alumno
-</button>
-</div>
-
-<div class="table-alumno">
-@if (alumnos$ | async; as alumnos) {
-  
-    <table class="table table-striped table-hover align-middle">
-  <thead class="table-dark">
-    <tr>
-      <th scope="col">IdAlumno</th>
-      <th scope="col">Nombre</th>
-      <th scope="col">Apellido</th>
-      <th scope="col">Grado</th>
-      <th scope="col">Acciones</th>
-    </tr>
-  </thead>
-  <tbody>
-    @for (alumno of alumnos; track alumno.idAlumno) {
+<div class="layout">
+  <aside class="sidebar">
+    <nav>
+      <a routerLink = "/">Inicio</a>
+      <a routerLink = "/">Alumnos</a>
+    </nav>
+  </aside>
+  <main>
     
-    <tr>
-
-      <th scope="row">{{alumno.idAlumno}}</th>
-      <td>{{ alumno.firstName }}</td>
-      <td>{{ alumno.lastName }}</td>
-      <td>{{ alumno.grade }}</td>
-      <td>
-  <div class="d-flex gap-2">
+    <h1 >Alumnos de Santo Tomás</h1>
     <div>
-      <a
-  class="btn btn-outline-primary btn-sm"
-  [routerLink]="['/alumnos', alumno.idAlumno]">
-  Ver
-</a>
-    </div>
-
-    <div>
-      <button
-      type="button"
-      class="btn btn-primary btn-sm">      
-      Editar
+    <button type="button" class="btn-create btn btn-primary mb-3">
+      Nuevo alumno
     </button>
     </div>
     
-    <div>
-      <button
-      type="button"
-      class="btn btn-outline-danger btn-sm">
-      Eliminar
-    </button>
+    <div class="table-alumno">
+    @if (alumnos$ | async; as alumnos) {
+      
+        <table class="table table-striped table-hover align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th scope="col">IdAlumno</th>
+          <th scope="col">Nombre</th>
+          <th scope="col">Apellido</th>
+          <th scope="col">Grado</th>
+          <th scope="col">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (alumno of alumnos; track alumno.idAlumno) {
+        
+        <tr>
+    
+          <th scope="row">{{alumno.idAlumno}}</th>
+          <td>{{ alumno.firstName }}</td>
+          <td>{{ alumno.lastName }}</td>
+          <td>{{ alumno.grade }}</td>
+          <td>
+      <div class="d-flex gap-2">
+        <div>
+          <a
+      class="btn btn-outline-primary btn-sm"
+      [routerLink]="['/alumnos', alumno.idAlumno]">
+      Ver
+    </a>
+        </div>
+    
+        <div>
+          <button
+          type="button"
+          class="btn btn-primary btn-sm">      
+          Editar
+        </button>
+        </div>
+        
+        <div>
+          <button
+          type="button"
+          class="btn btn-outline-danger btn-sm">
+          Eliminar
+        </button>
+        </div>
+      </div>
+    </td>
+        </tr>
+       } 
+      </tbody>
+    </table>
+    } @else {
+      <p>Cargando alumnos…</p>
+    }
     </div>
-  </div>
-</td>
-    </tr>
-   } 
-  </tbody>
-</table>
-} @else {
-  <p>Cargando alumnos…</p>
-}
+    <router-outlet />
+  </main>
 </div>
-<router-outlet />

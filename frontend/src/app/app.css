@@ -3,6 +3,73 @@
     padding: 0;
 }
 
+/* app.css */
+
+.layout {
+    display: flex;
+    min-height: 90vh;
+}
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background-color: #1e293b;
+    color: white;
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    flex-shrink: 0;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.sidebar h3 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar a {
+    color: white;
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 8px;
+    transition: background-color 0.3s;
+}
+
+.sidebar a:hover {
+    background-color: #2563eb;
+}
+
+.contenido {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+    background-color: #f1f5f9;
+}
+
+.table-alumno {
+    width: 100%;
+    overflow-x: auto;
+}
+
+@media (max-width: 768px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+    }
+}
+
 h1{
     margin-left: 300px;
 }
@@ -14,6 +81,6 @@ h1{
 .table-alumno{
     padding-left: 50px;
     padding-right: 50px;
-    width: 1200px;
+    width: 130%;
 }
 
