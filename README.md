@@ -300,6 +300,40 @@ app.UseSwaggerUI();
 
 </details>
 
+<details><summary><b>Tabla de los Alumnos</b></summary>
+
+## Tabla de Alummnos
+
+# Sistema de control escolar
+
+Aplicación web para que el personal administrativo de un centro escolar pueda consultar el listado de alumnos y abrir la ficha de cada estudiante. La ficha muestra el nombre, el apellido y el grado del alumno.
+
+## Funcionalidades
+
+- Consultar el listado de alumnos en una tabla.
+- Abrir la ficha individual de un alumno desde el listado.
+- Visualizar los datos de cada estudiante obtenidos desde una API REST.
+
+## Arquitectura
+
+El backend aplica **Clean Architecture** para separar las reglas de negocio del acceso a datos y de la API. La interfaz, construida con **Angular, TypeScript y Bootstrap**, realiza solicitudes HTTP a una **API REST en ASP.NET Core**.
+
+La API consulta **SQL Server** mediante **Entity Framework Core**. Antes de responder, utiliza mapeo manual para convertir los datos del alumno en un **DTO** que contiene los campos que la interfaz necesita mostrar.
+
+## Tecnologías
+
+| Área | Tecnologías |
+|---|---|
+| Frontend | Angular, TypeScript y Bootstrap |
+| Backend | C#, ASP.NET Core y API REST |
+| Acceso a datos | Entity Framework Core |
+| Base de datos | SQL Server |
+| Diseño del backend | Clean Architecture y mapeo manual a DTOs |
+
+![Table de los alumnos](./images/table-angular.png)
+
+</details>
+
 
 
 
