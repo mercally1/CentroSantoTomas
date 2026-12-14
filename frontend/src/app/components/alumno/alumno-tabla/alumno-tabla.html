@@ -15,10 +15,10 @@
             <th class="actions">Acciones</th>
           </tr>
         </thead>
-        @for (alumno of (alumnos$ | async); track alumno.idAlumno) {
-      <tbody>
+        <tbody>
+        @for (alumno of (alumnos$ | async); track alumno.idAlumno; let i = $index) {
         <tr class="fila-alumno">
-          <th scope="row">{{alumno.idAlumno}}</th>
+          <th scope="row">{{i + 1}}</th>
           <td>{{ alumno.firstName }}</td>
           <td>{{ alumno.lastName }}</td>
     <td>

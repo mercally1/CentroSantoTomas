@@ -333,16 +333,3 @@ La API consulta **SQL Server** mediante **Entity Framework Core**. Antes de resp
 ![Table de los alumnos](./images/table-angular.png)
 
 </details>
-
-
-
-
-
-
-
-
-
-
-
-
-
