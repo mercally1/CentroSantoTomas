@@ -333,3 +333,11 @@ La API consulta **SQL Server** mediante **Entity Framework Core**. Antes de resp
 ![Table de los alumnos](./images/table-angular.png)
 
 </details>
+
+<details><summary><b>Formulario para ingresar nuevos Alumnos</b></summary>
+
+## Formulario para crear nuevos  Alummnos
+
+![Formulario crear nuevos alumnos](./images/formIngreso.png)
+
+</details>
