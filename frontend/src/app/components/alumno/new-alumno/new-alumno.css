@@ -1,0 +1,22 @@
+:root {
+    margin: 0;
+    padding: 0;
+}
+
+main{
+    margin-left: 15rem ;
+    margin-top: 3rem;
+}
+
+h2 {
+    padding-left: 7em;
+    padding-bottom: 15px;
+}
+
+h1 {
+    padding-left: 6em;
+}
+
+.btn-create {
+    margin-left: 10em;
+}

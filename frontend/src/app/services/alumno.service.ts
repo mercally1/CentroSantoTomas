@@ -15,4 +15,9 @@ export class AlumnoService {
     obtenerPorId(id: number): Observable<Alumno> {
         return this.http.get<Alumno>(`${this.apiUrl}${id}`)
     }
+
+    crearAlumno(datos: Pick<Alumno, 'firstName'| 'lastName'|'grade'>):
+    Observable<Alumno>{
+        return this.http.post<Alumno>(this.apiUrl, datos)
+    }
 }

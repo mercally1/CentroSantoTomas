@@ -1,0 +1,42 @@
+<main class="container py-4">
+    <h2>Ingresar nuevo alumno</h2>
+  <div class="card mx-auto p-4" style="max-width: 540px;">
+    <h1 class="h3 mb-4">Nuevo alumno</h1>
+
+    <form #formulario="ngForm" (ngSubmit)="guardar(formulario)">
+      <fieldset [disabled]="guardando()">
+        <div class="mb-3">
+          <label for="nombre" class="form-label">Nombre</label>
+          <input id="nombre" name="firstName" class="form-control"
+                 [(ngModel)]="datos.firstName" maxlength="50" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="apellido" class="form-label">Apellido</label>
+          <input id="apellido" name="lastName" class="form-control"
+                 [(ngModel)]="datos.lastName" maxlength="50" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="grado" class="form-label">Grado</label>
+          <input id="grado" name="grade" type="text" class="form-control"
+                 [(ngModel)]="datos.grade" maxlength="10" required>
+        </div>
+
+        @if (error()) {
+          <p class="alert alert-danger" role="alert">{{ error() }}</p>
+        }
+
+        <div class="btn-create d-flex gap-2">
+          <button type="submit" class="btn btn-primary">
+            {{ guardando() ? 'Guardando…' : 'Guardar' }}
+          </button>
+
+          @if (!guardando()) {
+            <a routerLink="/alumnos" class="btn btn-outline-secondary">Cancelar</a>
+          }
+        </div>
+      </fieldset>
+    </form>
+  </div>
+</main>
