@@ -60,7 +60,8 @@
               "buildTarget": "santo-tomas-web:build:production"
             },
             "development": {
-              "buildTarget": "santo-tomas-web:build:development"
+              "buildTarget": "santo-tomas-web:build:development",
+              "port": 4300
             }
           },
           "defaultConfiguration": "development"
