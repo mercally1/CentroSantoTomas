@@ -8,6 +8,7 @@ import { Alumno } from '../../../models/alumno.model';
 
 @Component({
   selector: 'app-alumno-detail',
+  standalone: true,
   imports: [AsyncPipe, RouterLink],
   styleUrl: './alumno-detail.css',
   templateUrl: './alumno-detail.html',

@@ -20,5 +20,9 @@ export const routes: Routes = [
     {
         path: 'alumnos/:id', 
         component: AlumnoDetail
-    }
+    },
+    { 
+        path: 'alumnos/editar/:id', 
+        component: NewAlumno
+    },
 ];

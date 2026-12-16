@@ -2,7 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 import { AlumnoService } from '../../../services/alumno.service';
 import { AlumnoDetail } from '../alumno-detail/alumno-detail';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   imports: [AsyncPipe, AlumnoDetail,RouterLink],
@@ -14,6 +14,8 @@ export class AlumnoTabla {
 
   protected readonly alumnos$ =
     inject(AlumnoService).obtenerTodos();
+
+    protected readonly router = inject(Router);
     
     alumnoSeleccionado = signal<number | null>(null);
 
@@ -22,4 +24,8 @@ export class AlumnoTabla {
         actual => actual === id ? null : id
       )
     }
+
+    protected irAEditar(id: number): void {
+    void this.router.navigate(['/alumnos/editar', id]);
+  }
 }

@@ -1,7 +1,7 @@
 <main class="container py-4">
-    <h2>Ingresar nuevo alumno</h2>
+    <h2 class="mb-3">{{ isEditMode() ? 'Actualizar alumno' : 'Ingresar nuevo alumno'}}</h2>
   <div class="card mx-auto p-4" style="max-width: 540px;">
-    <h1 class="h3 mb-4">Nuevo alumno</h1>
+    <h1 class="h3 mb-4">{{ isEditMode() ? 'Editar alumno' : 'nuevo alumno'}}</h1>
 
     <form #formulario="ngForm" (ngSubmit)="guardar(formulario)">
       <fieldset [disabled]="guardando()">
@@ -10,6 +10,16 @@
           <input id="nombre" name="firstName" class="form-control"
                  [(ngModel)]="datos.firstName" maxlength="50" required>
         </div>
+        @if (myForm.get('nombre')?.invalid && myForm.get('nombre')?.touched) {
+      <div class="text-danger small mt-1">
+        @if (myForm.get('nombre')?.errors?.['required']) {
+          <span>El nombre es obligatorio.</span>
+        }
+        @if (myForm.get('nombre')?.errors?.['maxlength']) {
+          <span>El nombre no puede superar los 100 caracteres.</span>
+        }
+      </div>
+    }
 
         <div class="mb-3">
           <label for="apellido" class="form-label">Apellido</label>
@@ -17,19 +27,41 @@
                  [(ngModel)]="datos.lastName" maxlength="50" required>
         </div>
 
+        @if (myForm.get('apellido')?.invalid && myForm.get('apellido')?.touched) {
+      <div class="text-danger small mt-1">
+        @if (myForm.get('apellido')?.errors?.['required']) {
+          <span>El apellido es obligatorio.</span>
+        }
+        @if (myForm.get('apellido')?.errors?.['maxlength']) {
+          <span>El apellido no puede superar los 100 caracteres.</span>
+        }
+      </div>
+    }
+
         <div class="mb-3">
           <label for="grado" class="form-label">Grado</label>
           <input id="grado" name="grade" type="text" class="form-control"
                  [(ngModel)]="datos.grade" maxlength="10" required>
         </div>
+        
+       @if (myForm.get('grado')?.invalid) {
+      <div class="text-danger small mt-1">
+          <span>El grado es obligatorio.</span>
+          <span>El grado debe estar entre 1 y 6.</span>
+        </div>
+      }
 
         @if (error()) {
           <p class="alert alert-danger" role="alert">{{ error() }}</p>
         }
 
         <div class="btn-create d-flex gap-2">
-          <button type="submit" class="btn btn-primary">
-            {{ guardando() ? 'Guardando…' : 'Guardar' }}
+          <button type="submit" class="btn btn-primary" [disabled]="guardando()">
+           @if (guardando()) {
+        <span>Guardando...</span>
+      } @else {
+        <span>{{ modoEdicion ? 'Actualizar' : 'Crear' }}</span>
+      }
           </button>
 
           @if (!guardando()) {

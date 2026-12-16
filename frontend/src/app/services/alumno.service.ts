@@ -5,6 +5,7 @@ import { Alumno } from "../models/alumno.model";
 
 @Injectable({ providedIn: 'root'})
 export class AlumnoService {
+    
     private readonly http = inject(HttpClient);
     private readonly apiUrl = 'http://localhost:5191/api/alumno/';
 
@@ -20,4 +21,11 @@ export class AlumnoService {
     Observable<Alumno>{
         return this.http.post<Alumno>(this.apiUrl, datos)
     }
+
+    actualizarAlumno(id: number, alumno: any) {
+    return this.http.put(`${this.apiUrl}${id}`, alumno); // O patch según tu API
+    }
+
+
+
 }
