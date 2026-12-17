@@ -26,6 +26,8 @@ export class AlumnoService {
     return this.http.put(`${this.apiUrl}${id}`, alumno); // O patch según tu API
     }
 
-
+    eliminar(id: number) {
+    return this.http.delete<void>(`${this.apiUrl}${id}`);
+    }
 
 }
