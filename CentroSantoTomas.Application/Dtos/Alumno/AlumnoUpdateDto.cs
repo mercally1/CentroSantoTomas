@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace CentroSantoTomas.Application.Dtos
+namespace CentroSantoTomas.Application.Dtos.Alumno
 {
 	public class AlumnoUpdateDto
 	{

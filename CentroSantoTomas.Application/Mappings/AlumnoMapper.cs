@@ -1,4 +1,4 @@
-﻿using CentroSantoTomas.Application.Dtos;
+﻿using CentroSantoTomas.Application.Dtos.Alumno;
 using CentroSantoTomas.Domain.Entities;
 
 namespace CentroSantoTomas.Application.Mappings

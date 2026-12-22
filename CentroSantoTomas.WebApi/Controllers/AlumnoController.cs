@@ -1,4 +1,4 @@
-﻿using CentroSantoTomas.Application.Dtos;
+﻿using CentroSantoTomas.Application.Dtos.Alumno;
 using CentroSantoTomas.Application.Interfaces.Services;
 using Microsoft.AspNetCore.Mvc;
 

@@ -1,10 +1,8 @@
-﻿using AutoMapper;
-using CentroSantoTomas.Application.Dtos;
+﻿using CentroSantoTomas.Application.Dtos.Alumno;
 using CentroSantoTomas.Application.Interfaces.Repositories;
 using CentroSantoTomas.Application.Interfaces.Services;
 using CentroSantoTomas.Application.Interfaces.UnitOfWork;
 using CentroSantoTomas.Application.Mappings;
-using CentroSantoTomas.Domain.Entities;
 
 namespace CentroSantoTomas.Application.Services
 {

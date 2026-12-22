@@ -1,4 +1,4 @@
-﻿using CentroSantoTomas.Application.Dtos;
+﻿using CentroSantoTomas.Application.Dtos.Alumno;
 
 namespace CentroSantoTomas.Application.Interfaces.Services
 {
