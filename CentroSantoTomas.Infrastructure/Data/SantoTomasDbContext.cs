@@ -12,5 +12,7 @@ namespace CentroSantoTomas.Infrastructure.Data
 		}
 
 		public DbSet<Alumno> Alumnos { get; set; }
+
+		public DbSet<Maestro> Maestros { get; set; }
 	}
 }
