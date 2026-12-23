@@ -2,7 +2,7 @@
 using CentroSantoTomas.Application.Interfaces.Repositories;
 using CentroSantoTomas.Application.Interfaces.Services;
 using CentroSantoTomas.Application.Interfaces.UnitOfWork;
-using CentroSantoTomas.Application.Mappings;
+using CentroSantoTomas.Application.Mappings.Maps;
 
 namespace CentroSantoTomas.Application.Services
 {

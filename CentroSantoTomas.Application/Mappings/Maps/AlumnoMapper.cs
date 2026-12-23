@@ -1,7 +1,7 @@
 ﻿using CentroSantoTomas.Application.Dtos.Alumno;
 using CentroSantoTomas.Domain.Entities;
 
-namespace CentroSantoTomas.Application.Mappings
+namespace CentroSantoTomas.Application.Mappings.Maps
 {
 	public static class AlumnoMapper
 	{

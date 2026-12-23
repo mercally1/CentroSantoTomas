@@ -22,6 +22,7 @@ namespace CentroSantoTomas.Infrastructure
 			});
 
 			services.AddScoped<IAlumnoRepository, AlumnoRepository>();
+			services.AddScoped<IMaestroRepository, MaestroRepository>();
 
 			services.AddScoped<IUnitOfWork, UnitOfWork>();
 

@@ -2,7 +2,7 @@
 using CentroSantoTomas.Application.Dtos.Alumno;
 using CentroSantoTomas.Domain.Entities;
 
-namespace CentroSantoTomas.Application.Mappings
+namespace CentroSantoTomas.Application.Mappings.Profiles
 {
 	public class AlumnoProfile : Profile
 	{

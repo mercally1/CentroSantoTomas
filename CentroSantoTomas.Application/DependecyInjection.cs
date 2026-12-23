@@ -1,5 +1,5 @@
 ﻿using CentroSantoTomas.Application.Interfaces.Services;
-using CentroSantoTomas.Application.Mappings;
+using CentroSantoTomas.Application.Mappings.Profiles;
 using CentroSantoTomas.Application.Services;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -12,6 +12,7 @@ namespace CentroSantoTomas.Application
 			services.AddAutoMapper( csg =>
 			{
 				csg.AddProfile<AlumnoProfile>();
+				csg.AddProfile<MaestroProfile>();
 			});
 
 			services.AddScoped<IAlumnoService, AlumnoService>();
