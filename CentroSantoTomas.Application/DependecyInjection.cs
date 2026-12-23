@@ -16,6 +16,7 @@ namespace CentroSantoTomas.Application
 			});
 
 			services.AddScoped<IAlumnoService, AlumnoService>();
+			services.AddScoped<IMaestroService, MaestroService>();
 
 			return services;
 		}
