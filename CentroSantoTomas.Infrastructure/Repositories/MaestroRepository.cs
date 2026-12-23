@@ -22,14 +22,13 @@ namespace CentroSantoTomas.Infrastructure.Repositories
 			await context.Maestros.AddAsync(maestro);
 		}
 
-		public Task UpdateMaestroAsync(Maestro maestro)
+		public Task UpdateMaestroAsync(int id, Maestro maestro)
 		{
 			return Task.CompletedTask;
 		}
 		public Task DeleteMaestroAsync(int id)
 		{
 			return Task.CompletedTask;
-		}
-
+		}	 	
 	}
 }
