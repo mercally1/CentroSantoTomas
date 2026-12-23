@@ -77,6 +77,12 @@ namespace CentroSantoTomas.Infrastructure.Migrations
                     b.Property<DateTime>("BirthDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<DateTime>("DateCreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DateUpdatedAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Email")
                         .IsRequired()
                         .HasMaxLength(100)
