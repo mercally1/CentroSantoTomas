@@ -3,7 +3,15 @@
     <nav>
       <a routerLink = "/">Inicio</a>
       <a routerLink = "/alumnos">Alumnos</a>
+      <a routerLink = "/maestros">Maestros</a>
     </nav>
   </aside>
-  <router-outlet />
+  <main >
+    @if (router.url === "/"){
+    <h1>Centro Escolar Santo Tomás</h1>
+<h4>Administra la información de los alumnos.</h4>
+    }
+    <router-outlet />
+  </main>
+  
 </div>
