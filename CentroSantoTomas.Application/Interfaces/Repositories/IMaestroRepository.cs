@@ -12,6 +12,6 @@ namespace CentroSantoTomas.Application.Interfaces.Repositories
 
 		Task UpdateMaestroAsync(int id, Maestro maestro);
 
-		Task DeleteMaestroAsync(int id);
+		Task DeleteMaestroAsync(Maestro maestro);
 	}
 }

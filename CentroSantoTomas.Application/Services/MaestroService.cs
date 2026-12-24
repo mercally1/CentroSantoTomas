@@ -50,7 +50,7 @@ namespace CentroSantoTomas.Application.Services
 			if (maestro == null)
 				return false;
 
-			await maestroRepository.DeleteMaestroAsync(id);
+			await maestroRepository.DeleteMaestroAsync(maestro);
 			var result = await unitOfWork.SaveChangesAsync();
 			return result > 0;
 		}

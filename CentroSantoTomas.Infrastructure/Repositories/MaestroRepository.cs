@@ -26,8 +26,9 @@ namespace CentroSantoTomas.Infrastructure.Repositories
 		{
 			return Task.CompletedTask;
 		}
-		public Task DeleteMaestroAsync(int id)
+		public Task DeleteMaestroAsync(Maestro maestro)
 		{
+			context.Maestros.Remove(maestro);
 			return Task.CompletedTask;
 		}	 	
 	}

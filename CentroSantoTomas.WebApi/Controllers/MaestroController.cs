@@ -44,7 +44,7 @@ namespace CentroSantoTomas.WebApi.Controllers
 			return NoContent();
 		}
 			//TODO: revisar el endpoint delete
-		[HttpDelete("{id:int}")]
+		[HttpDelete("{id}")]
 		public async Task<ActionResult> DeleteMaestro(int id)
 		{
 			var deleted = await maestroService.DeleteMaestroAsync(id);
