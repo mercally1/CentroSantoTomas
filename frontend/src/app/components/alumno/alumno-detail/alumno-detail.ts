@@ -4,7 +4,7 @@ import { Component, inject, input } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, map, of, switchMap } from 'rxjs';
 import { AlumnoService } from '../../../services/alumno.service';
-import { Alumno } from '../../../models/alumno.model';
+import { Alumno } from '../../../models/alumno/alumno.model';
 
 @Component({
   selector: 'app-alumno-detail',
