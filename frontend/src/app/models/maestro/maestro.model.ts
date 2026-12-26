@@ -1,4 +1,4 @@
-export interface Model {
+export interface Maestro {
     idMaestro : number
     firstName : string
     lastName : string

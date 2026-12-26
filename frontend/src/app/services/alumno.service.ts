@@ -29,5 +29,4 @@ export class AlumnoService {
     eliminar(id: number) {
     return this.http.delete<void>(`${this.apiUrl}${id}`);
     }
-
 }
