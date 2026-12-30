@@ -3,14 +3,16 @@
     padding: 0;
 }
 
-main{
-    margin-left: 15rem ;
-    margin-top: 3rem;
-}
-
-h2 {
+.new {
     padding-left: 7em;
     padding-bottom: 15px;
+    margin-left: 100px;
+}
+
+.update {
+    padding-left: 7em;
+    padding-bottom: 15px;
+    margin-left: 140px;
 }
 
 h1 {
@@ -19,4 +21,8 @@ h1 {
 
 .btn-create {
     margin-left: 10em;
+}
+
+.validation{
+    margin-left: 200px;
 }

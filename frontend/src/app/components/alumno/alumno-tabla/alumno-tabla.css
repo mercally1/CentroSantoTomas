@@ -8,11 +8,12 @@ main{
 }
 
 h1{
-    margin-left: 380px;
+    margin-left: 250px;
 }
 
 .btn-create{    
     margin-left: 50px;
+    width: 130px;
 }
 
 .table-alumno{
@@ -31,7 +32,7 @@ h1{
 }
 
 .idAlumno {
-    width: 100px;
+    text-align: center;
 }
 
 .firstname {
@@ -42,16 +43,11 @@ h1{
     width: 300px;
 }
 
-.accions {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 30px;
+.actions {
+   text-align: center; 
 }
 
-.acciones button {
-    width: 100px;
-    height: 35px;
-    font-size: 14px;
-    padding: 5px;
+button {
+    width: 80px;
+    margin-left: 20px;
 }

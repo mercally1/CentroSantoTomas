@@ -1,7 +1,7 @@
 <main>
-    <h1 >Alumnos de Santo Tomás</h1>
+    <h1>Alumnos de Santo Tomás</h1>
     <div>
-    <button type="button" 
+    <button type="button"
             class="btn-create btn btn-primary mb-3"
             routerLink="/alumnos/nuevo">
       Nuevo alumno
@@ -11,7 +11,7 @@
       <table class="table table-hover align-middle">
         <thead class="table-dark">
           <tr>
-            <th class="idAlumno" scope="row" >N° Alumno</th>
+            <th class="idAlumno" scope="row" >N°</th>
             <th class="firstname">Nombre</th>
             <th class="lastname">Apellido</th>
             <th class="actions">Acciones</th>
@@ -24,7 +24,7 @@
           <td>{{ alumno.firstName }}</td>
           <td>{{ alumno.lastName }}</td>
     <td>
-      <div class="acciones d-flex gap-2">
+      <div class="acciones d-flex">
           <button
       class="btn btn-primary btn-sm"
       (click)="mostrarDetalle(alumno.idAlumno)">
