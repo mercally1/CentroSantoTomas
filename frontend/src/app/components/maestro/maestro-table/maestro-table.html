@@ -29,16 +29,23 @@
           <td>{{ maestro.phoneNumber }}</td>
     <td>
       <div class="acciones d-flex gap-2">
-          <button
-      class="btn btn-primary btn-sm"
-      (click)="mostrarDetalle(maestro.idMaestro)">
-      {{maestroSeleccionado() === maestro.idMaestro
-      ? 'Ocultar' : 'Ver'}}
-          </button>
+          <button type="button" class="btn btn-light" (click)="verDetalle(maestro)">Ver</button>
       </div>
     </td>
          } 
       
 </table>
 </div>
+
+  @if (maestroSeleccionado(); as m) {
+  <div class="fondo-modal" (click)="cerrarDetalle()">
+    <div class="ventana-modal" (click)="$event.stopPropagation()">
+      <h3>Detalle del maestro</h3>
+      <p><strong>Nombre:</strong> {{ m.firstName }}</p>
+      <p><strong>Apellido:</strong> {{ m.lastName }}</p>
+      <button type="button" (click)="cerrarDetalle()">Cerrar</button>
+    </div>
+  </div>
+}
+
 </main>

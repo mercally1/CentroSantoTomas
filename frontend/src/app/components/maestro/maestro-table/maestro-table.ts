@@ -21,7 +21,15 @@ export class MaestroTable {
     switchMap(() => this.maestroService.obtenerTodos())
   );
 
-  maestroSeleccionado = signal<number | null>(null);
+  maestroSeleccionado = signal<any | null>(null);
+
+  verDetalle(maestro: any) {
+    this.maestroSeleccionado.set(maestro);
+  }
+
+  cerrarDetalle() {
+    this.maestroSeleccionado.set(null);
+  }
 
   mostrarDetalle(id: number): void {
     this.maestroSeleccionado.update(actual => (actual === id ? null : id));
