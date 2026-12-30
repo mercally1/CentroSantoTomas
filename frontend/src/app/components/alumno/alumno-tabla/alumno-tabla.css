@@ -17,7 +17,7 @@ h1{
 
 .table-alumno{
     padding-right: 50px;
-    width: 105%;
+    width: 100%;
 }
 
 .fila-alumno {
@@ -42,7 +42,7 @@ h1{
     width: 300px;
 }
 
-.acciones {
+.accions {
     display: flex;
     flex-direction: row;
     align-items: center;

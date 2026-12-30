@@ -11,39 +11,43 @@ h1{
     margin-left: 50px;
 }
 
-.table-alumno{
+.table-teacher{
     padding-left: 50px;
     padding-right: 50px;
-    width: 105%;
+    width: 100%;
 }
 
-.fila-alumno {
+.fila-teacher {
     height: 25px;
 }
 
-.fila-alumno > td,
-.fila-alumno > th {
+.fila-teacher > td,
+.fila-teacher > th {
     padding: 4px 10px;
     vertical-align: middle;
 }
 
-.idAlumno {
-    width: 100px;
+.idteacher {
+    width: 130px;
+    text-align: center;
 }
 
 .firstname {
     width: 350px;
+    text-align: center;
 }
 
 .lastname {
     width: 300px;
+    text-align: center;
 }
 
-.acciones {
+.actions {
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 30px;
+    gap: 20px;
+    text-align: center;
 }
 
 .acciones button {
