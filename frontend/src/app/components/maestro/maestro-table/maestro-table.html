@@ -1,1 +1,54 @@
-<p>maestro-table works!</p>
+<main>
+    <h1 >PLANILLA DE MAESTROS </h1>
+    <div>
+    <button type="button" 
+            class="btn-create btn btn-primary mb-3"
+            routerLink="/maestros/nuevo">
+      Nuevo Maestro
+    </button>
+    </div>
+    <div class="table-alumno">      
+      <table class="table table-hover align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th class="idMaestro" scope="row" >N° Alumno</th>
+            <th class="firstname">Nombre</th>
+            <th class="lastname">Apellido</th>
+            <th class="actions">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+        @for (maestro of (maestros$ | async); track maestro.idMaestro; let i = $index) {
+        <tr class="fila-alumno">
+          <th scope="row">{{i + 1}}</th>
+          <td>{{ maestro.firstName }}</td>
+          <td>{{ maestro.lastName }}</td>
+    <td>
+      <div class="acciones d-flex gap-2">
+          <button
+      class="btn btn-primary btn-sm"
+      (click)="mostrarDetalle(maestro.idMaestro)">
+      {{maestroSeleccionado() === maestro.idMaestro
+      ? 'Ocultar' : 'Ver'}}
+          </button>
+       
+          <button
+          type="button"
+          class="btn btn-primary btn-sm"
+           (click)="irAEditar(maestro.idMaestro)">      
+          Editar
+        </button>
+        
+          <button
+          type="button"
+          class="btn btn-outline-danger btn-sm"
+          (click)="eliminarMaestro(maestro.idMaestro)">
+          Eliminar
+        </button>
+      </div>
+    </td>
+         } 
+      
+</table>
+</div>
+</main>

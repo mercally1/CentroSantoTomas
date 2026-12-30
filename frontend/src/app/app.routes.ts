@@ -3,8 +3,6 @@ import { AlumnoDetail } from './components/alumno/alumno-detail/alumno-detail';
 import { AlumnoTabla } from './components/alumno/alumno-tabla/alumno-tabla';
 import { NewAlumno } from './components/alumno/new-alumno/new-alumno';
 import { MaestroTable } from './components/maestro/maestro-table/maestro-table';
-import { MaestroDetails } from './components/maestro/maestro-details/maestro-details';
-import { NewMaestro } from './components/maestro/new-maestro/new-maestro';
 
 export const routes: Routes = [
     {

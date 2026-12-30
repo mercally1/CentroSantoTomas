@@ -1,7 +1,7 @@
 import { AsyncPipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, input } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { catchError, map, of, switchMap } from 'rxjs';
 import { AlumnoService } from '../../../services/alumno.service';
 import { Alumno } from '../../../models/alumno/alumno.model';
@@ -9,7 +9,7 @@ import { Alumno } from '../../../models/alumno/alumno.model';
 @Component({
   selector: 'app-alumno-detail',
   standalone: true,
-  imports: [AsyncPipe, RouterLink],
+  imports: [AsyncPipe],
   styleUrl: './alumno-detail.css',
   templateUrl: './alumno-detail.html',
 })

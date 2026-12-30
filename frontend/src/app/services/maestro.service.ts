@@ -5,6 +5,7 @@ import { Maestro } from "../models/maestro/maestro.model";
 
 @Injectable({providedIn: 'root'})
 export class MaestroService{
+  [x: string]: any;
     private readonly http= inject(HttpClient)
     private readonly apiUrl= 'http://localhost:5191/api/maestro/';
 

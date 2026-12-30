@@ -1,9 +1,54 @@
-import { Component } from '@angular/core';
+import { AsyncPipe } from '@angular/common';
+import { Component, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
+import { Observable, Subject, startWith, switchMap } from 'rxjs';
+import { MaestroService } from '../../../services/maestro.service';
 
 @Component({
-  imports: [],
+  imports: [AsyncPipe],
   selector: 'app-maestro-table',
   styleUrl: './maestro-table.css',
-  templateUrl: './maestro-table.html',
+  templateUrl: './maestro-table.html',    
 })
-export class MaestroTable {}
+
+export class MaestroTable {
+  protected readonly maestroService = inject(MaestroService);
+  protected readonly router = inject(Router);
+
+  private readonly recargarMaestros$ = new Subject<void>();
+  protected readonly maestros$ = this.recargarMaestros$.pipe(
+    startWith(undefined),
+    switchMap(() => this.maestroService.obtenerTodos())
+  );
+
+  maestroSeleccionado = signal<number | null>(null);
+
+  mostrarDetalle(id: number): void {
+    this.maestroSeleccionado.update(actual => (actual === id ? null : id));
+  }
+
+  protected irAEditar(id: number): void {
+    void this.router.navigate(['/maestros/editar', id]);
+  }
+
+  //#region Metodo eliminar
+  eliminarMaestro(id: number): void {
+    const confirmado = window.confirm(`¿Deseas eliminar al maestro con ID ${id}?`);
+
+    if (!confirmado) {
+      return;
+    }
+
+    const eliminacion$ = this.maestroService['eliminar'](id) as unknown as Observable<unknown>;
+
+    eliminacion$.subscribe({
+      next: () => {
+        this.recargarMaestros$.next();
+      },
+      error: () => {
+        window.alert('No se pudo eliminar el maestro. Vuelve a cargar el listado.');
+      }
+    });
+  }
+  //#endregion
+}
