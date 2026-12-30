@@ -3,6 +3,10 @@
     padding: 0;
 }
 
+main{
+    background: #fff;
+}
+
 h1{
     margin-left: 380px;
 }
@@ -12,7 +16,6 @@ h1{
 }
 
 .table-alumno{
-    padding-left: 50px;
     padding-right: 50px;
     width: 105%;
 }

@@ -8,11 +8,11 @@
 .layout {
     display: flex;
     height: 100dvh;
-    
+    overflow: hidden;
 }
 
 .sidebar {
-    width: 250px;
+    width: 240px;
     height: 100vh;
     background-color: #1e293b;
     color: white;
@@ -51,7 +51,7 @@
     flex: 1;
     min-width: 0;
     padding: 30px;
-    background-color: #f1f5f9;
+    overflow: auto;
 }
 
 .table-alumno {
