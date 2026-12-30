@@ -4,11 +4,12 @@
 }
 
 h1{
-    margin-left: 380px;
+    margin-left: 245px;
 }
 
 .btn-create{    
     margin-left: 50px;
+    width: 140px;
 }
 
 .table-teacher{
@@ -18,7 +19,7 @@ h1{
 }
 
 .fila-teacher {
-    height: 25px;
+    height: 20px;
 }
 
 .fila-teacher > td,
@@ -28,7 +29,6 @@ h1{
 }
 
 .idteacher {
-    width: 130px;
     text-align: center;
 }
 
@@ -42,17 +42,11 @@ h1{
     text-align: center;
 }
 
-.actions {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 20px;
+.email {
+    width: 300px;
     text-align: center;
 }
 
-.acciones button {
+button {
     width: 100px;
-    height: 35px;
-    font-size: 14px;
-    padding: 5px;
 }

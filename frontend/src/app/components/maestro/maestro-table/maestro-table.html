@@ -1,5 +1,5 @@
 <main>
-    <h1 >PLANILLA DE MAESTROS </h1>
+    <h1>PLANILLA DE MAESTROS </h1>
     <div>
     <button type="button" 
             class="btn-create btn btn-primary mb-3"
@@ -11,10 +11,12 @@
       <table class="table table-hover align-middle">
         <thead class="table-dark">
           <tr>
-            <th class="idteacher" scope="row" >N° Maestro</th>
+            <th class="idteacher" scope="row" >N°</th>
             <th class="firstname">Nombre</th>
             <th class="lastname">Apellido</th>
-            <th class="actions">Acciones</th>
+            <th class="email">Correo</th>
+            <th class="email">Contacto</th>
+            <th></th>
           </tr>
         </thead>
         <tbody>
@@ -23,6 +25,8 @@
           <th scope="row">{{i + 1}}</th>
           <td>{{ maestro.firstName }}</td>
           <td>{{ maestro.lastName }}</td>
+          <td>{{ maestro.email }}</td>
+          <td>{{ maestro.phoneNumber }}</td>
     <td>
       <div class="acciones d-flex gap-2">
           <button
@@ -31,20 +35,6 @@
       {{maestroSeleccionado() === maestro.idMaestro
       ? 'Ocultar' : 'Ver'}}
           </button>
-       
-          <button
-          type="button"
-          class="btn btn-primary btn-sm"
-           (click)="irAEditar(maestro.idMaestro)">      
-          Editar
-        </button>
-        
-          <button
-          type="button"
-          class="btn btn-outline-danger btn-sm"
-          (click)="eliminarMaestro(maestro.idMaestro)">
-          Eliminar
-        </button>
       </div>
     </td>
          } 
