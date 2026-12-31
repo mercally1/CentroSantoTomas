@@ -69,3 +69,35 @@ button {
   border-radius: 12px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
+
+.title-modal { 
+    text-align: center;
+}
+
+.buttons-modal {
+    margin-left: 20px;
+}
+
+.modal {
+    margin-left: 25px;
+}
+
+.modal-body {
+  display: flex;
+  gap: 16px;
+  margin-top: 10px;
+  margin-bottom: 15px;
+  font-size: 15px ;
+}
+
+.right-modal {
+  margin-left: auto;
+}
+
+span {
+  display: inline-block;
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

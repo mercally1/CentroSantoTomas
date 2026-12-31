@@ -1,11 +1,11 @@
-import { AsyncPipe } from '@angular/common';
+import { AsyncPipe, DatePipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable, Subject, startWith, switchMap } from 'rxjs';
 import { MaestroService } from '../../../services/maestro.service';
 
 @Component({
-  imports: [AsyncPipe],
+  imports: [AsyncPipe, DatePipe],
   selector: 'app-maestro-table',
   styleUrl: './maestro-table.css',
   templateUrl: './maestro-table.html',    
