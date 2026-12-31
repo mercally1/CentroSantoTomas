@@ -19,7 +19,6 @@ namespace CentroSantoTomas.Application.Mappings.Maps
 				Address = maestro.Address,
 				BirthDate = maestro.BirthDate,
 				Gender = maestro.Gender,
-				AssignedSubject = maestro.AssignedSubject,
 				DateCreatedAt = maestro.DateCreatedAt,
 				DateUpdatedAt = maestro.DateUpdatedAt
 			};
@@ -35,7 +34,6 @@ namespace CentroSantoTomas.Application.Mappings.Maps
 				Address = maestro.Address,
 				BirthDate = maestro.BirthDate,
 				Gender = maestro.Gender,
-				AssignedSubject = maestro.AssignedSubject,
 				DateCreatedAt = maestro.DateCreatedAt,
 				DateUpdatedAt = maestro.DateUpdatedAt
 			};
@@ -49,7 +47,6 @@ namespace CentroSantoTomas.Application.Mappings.Maps
 			maestro.Address = dto.Address;
 			maestro.BirthDate = dto.BirthDate;
 			maestro.Gender = dto.Gender;
-			maestro.AssignedSubject = dto.AssignedSubject;
 			maestro.DateUpdatedAt = DateTime.UtcNow;
 		}
 	}

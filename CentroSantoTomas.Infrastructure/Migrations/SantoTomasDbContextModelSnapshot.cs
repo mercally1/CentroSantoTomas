@@ -69,11 +69,6 @@ namespace CentroSantoTomas.Infrastructure.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
-                    b.Property<string>("AssignedSubject")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
                     b.Property<DateTime>("BirthDate")
                         .HasColumnType("datetime2");
 

@@ -34,10 +34,6 @@ namespace CentroSantoTomas.Domain.Entities
 		[MaxLength(10)]
 		public string Gender { get; set; } = string.Empty;
 
-		[Required]
-		[MaxLength(50)]
-		public string AssignedSubject { get; set; } = string.Empty;
-
 		public DateTime DateCreatedAt { get; set; } = DateTime.Now;
 
 		public DateTime DateUpdatedAt { get; set; } = DateTime.Now;
