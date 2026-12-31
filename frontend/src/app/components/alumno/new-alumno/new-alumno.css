@@ -6,13 +6,13 @@
 .new {
     padding-left: 7em;
     padding-bottom: 15px;
-    margin-left: 100px;
+    margin-left: 155px;
 }
 
 .update {
     padding-left: 7em;
     padding-bottom: 15px;
-    margin-left: 140px;
+    margin-left: 12.2rem;
 }
 
 h1 {
@@ -21,6 +21,9 @@ h1 {
 
 .btn-create {
     margin-left: 10em;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    gap: 16px;
 }
 
 .validation{
