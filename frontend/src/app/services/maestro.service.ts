@@ -18,7 +18,7 @@ export class MaestroService{
      }
 
      crearMaestro(datos: Pick<Maestro, 'firstName' | 'lastName' | 'email' | 
-                                        'phoneNumber' | 'address' | 'birthDate' | 'genre' | 'assignedSubject'>) {
+                                        'phoneNumber' | 'address' | 'birthDate' | 'genre'>) {
                                             return this.http.post<Maestro>(this.apiUrl, datos)
                                         }
                                         
