@@ -1,0 +1,40 @@
+.titulo {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.titulo h2 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.titulo h2::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin: .6rem auto;
+  background: #c9a227;
+}
+
+.titulo p {
+  margin: 0;
+  color: #64748b;
+  font-size: .95rem;
+}
+
+.teacher-form {
+    display: flex;
+    width: 50%;
+    gap: 20px;
+    padding: 2em;
+    margin-left: 16em;
+}
+
+.form {
+    border-radius: 2%;
+    border: #1e293b solid;
+}
