@@ -1,64 +1,70 @@
 <main>
-    <h1>PLANILLA DE MAESTROS </h1>
-    <div>
-    <button type="button" 
+  <h1>PLANILLA DE MAESTROS</h1>
+ <div>
+    <button type="button"
             class="btn-create btn btn-primary mb-3"
             routerLink="/maestros/nuevo">
       Nuevo Maestro
     </button>
     </div>
-    <div class="table-teacher">      
-      <table class="table table-hover align-middle">
-        <thead class="table-dark">
-          <tr>
-            <th class="idteacher" scope="row" >N°</th>
-            <th class="firstname">Nombre</th>
-            <th class="lastname">Apellido</th>
-            <th class="email">Correo</th>
-            <th class="email">Contacto</th>
-            <th></th>
+  <div class="table-teacher">
+    <table class="table table-hover align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th class="idteacher" scope="row">N°</th>
+          <th class="firstname">Nombre</th>
+          <th class="lastname">Apellido</th>
+          <th class="email">Correo</th>
+          <th class="email">Contacto</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (maestro of maestros$ | async; track maestro.idMaestro; let i = $index) {
+          <tr class="fila-teacher">
+            <th scope="row">{{ i + 1 }}</th>
+            <td>{{ maestro.firstName }}</td>
+            <td>{{ maestro.lastName }}</td>
+            <td>{{ maestro.email }}</td>
+            <td>{{ maestro.phoneNumber }}</td>
+            <td>
+              <div class="acciones d-flex gap-2">
+                <button type="button" class="btn btn-light" (click)="verDetalle(maestro)">
+                  Ver
+                </button>
+              </div>
+            </td>
           </tr>
-        </thead>
-        <tbody>
-        @for (maestro of (maestros$ | async); track maestro.idMaestro; let i = $index) {
-        <tr class="fila-teacher">
-          <th scope="row">{{i + 1}}</th>
-          <td>{{ maestro.firstName }}</td>
-          <td>{{ maestro.lastName }}</td>
-          <td>{{ maestro.email }}</td>
-          <td>{{ maestro.phoneNumber }}</td>
-    <td>
-      <div class="acciones d-flex gap-2">
-          <button type="button" class="btn btn-light" (click)="verDetalle(maestro)">Ver</button>
-      </div>
-    </td>
-         }
-</table>
-</div>
+        }
+      </tbody>
+    </table>
+  </div>
 
   @if (maestroSeleccionado(); as m) {
-  <div class="fondo-modal" (click)="cerrarDetalle()">
-    <div class="ventana-modal" (click)="$event.stopPropagation()">
-      <h3 class="title-modal">Detalle del maestro</h3>
-    <div class="modal-body">
-     <article class="left-modal">
-      <span><strong>Nombre:</strong> {{ m.firstName }} </span>
-      <span><strong>Correo:</strong> {{ m.email }}</span>
-     <span> <strong>Dirección:</strong> {{ m.address }}</span>
-     </article>
+    <div class="fondo-modal" (click)="cerrarDetalle()">
+      <div class="ventana-modal" (click)="$event.stopPropagation()">
+        <h3 class="title-modal">Detalle del maestro</h3>
+        <div class="modal-body">
+          <article class="left-modal">
+            <span><strong>Nombre:</strong> {{ m.firstName }} </span>
+            <span><strong>Correo:</strong> {{ m.email }}</span>
+            <span> <strong>Dirección:</strong> {{ m.address }}</span>
+          </article>
 
-     <article class="right-modal">
-      <span> <strong>Apellido:</strong> {{ m.lastName }} </span>
-      <span><strong>Contacto:</strong> {{ m.phoneNumber }}</span>
-      <span><strong>F.Nacimiento</strong> {{ m.birthDate | date:'dd/MM/yyyy' }}</span>
-     </article>
-     </div>
-      <div class="buttons-modal">
-        <button type="button" class="btn btn-outline-secondary" (click)="cerrarDetalle()">Cerrar</button>
-        <button type="button" class="btn modal btn-primary" >Actualizar</button>
-        <button type="button" class="btn modal btn-danger" >Borrar</button>
+          <article class="right-modal">
+            <span> <strong>Apellido:</strong> {{ m.lastName }} </span>
+            <span><strong>Contacto:</strong> {{ m.phoneNumber }}</span>
+            <span><strong>F.Nacimiento</strong> {{ m.birthDate | date: 'dd/MM/yyyy' }}</span>
+          </article>
+        </div>
+        <div class="buttons-modal">
+          <button type="button" class="btn btn-outline-secondary" (click)="cerrarDetalle()">
+            Cerrar
+          </button>
+          <button type="button" class="btn modal btn-primary">Actualizar</button>
+          <button type="button" class="btn modal btn-danger">Borrar</button>
+        </div>
       </div>
     </div>
-  </div>
-}
+  }
 </main>
