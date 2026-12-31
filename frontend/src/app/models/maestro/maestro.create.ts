@@ -6,5 +6,4 @@ export interface crearMaestro {
     address : string
     birthDate : Date
     genre : string
-    assignedSubject : string
 } 

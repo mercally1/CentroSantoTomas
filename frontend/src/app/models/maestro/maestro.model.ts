@@ -7,7 +7,6 @@ export interface Maestro {
     address : string
     birthDate : Date
     genre : string
-    assignedSubject : string
     dateCreatedAt: Date
     dateUpdatedAt: Date
 }
