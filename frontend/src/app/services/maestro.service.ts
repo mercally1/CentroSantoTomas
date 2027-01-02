@@ -25,5 +25,8 @@ export class MaestroService{
     actualizarMaestro(id: number, datos: Parameters<MaestroService['crearMaestro']>[0]) {
     return this.http.put(`${this.apiUrl}${id}`, datos);
     }
-                                        
+      
+    borrarMaestro(id: number) {
+    return this.http.delete<void>(`${this.apiUrl}${id}`);
+    }
 }

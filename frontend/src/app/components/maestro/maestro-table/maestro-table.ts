@@ -64,4 +64,19 @@ export class MaestroTable {
     actualizar(id: number) {
     this.router.navigate(['/maestros/editar', id]);
   }
+
+  borrar(id: number) {
+  if (!confirm(`¿Seguro que quieres borrar?`)) return;
+
+  this.maestroService['borrarMaestro'](id).subscribe({
+    next: () => {
+      this.recargarMaestros$.next();  // recarga la tabla
+      this.cerrarDetalle();
+    },
+    error: (e: unknown) => {
+      console.error('No se pudo borrar', e);
+      alert('No se pudo borrar el maestro');
+    },
+  });
+}
 }
