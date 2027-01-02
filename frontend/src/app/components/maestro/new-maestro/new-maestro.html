@@ -5,15 +5,18 @@
       <p>Completa los datos para registrarlo en el centro escolar.</p>
     </header>
     <div>
-      <div class="grid grid-cols-2 teacher-form form">
+      <form class="grid grid-cols-2 teacher-form form" [formGroup]="form" (ngSubmit)="guardar()">
         <div>
-          <label for="exampleFormControlInput" class="form-label mb-2">Nombre</label>
-          <input type="firstName" class="form-control" id="exampleFormControlInput" /><br />
-          <label for="exampleFormControlInput" class="form-label mb-2">Contacto</label>
-          <input type="lastName" class="form-control" id="exampleFormControlInput" /><br />
-          <label for="exampleFormControlInput" class="form-label mb-2">Dirección</label>
-          <input type="email" class="form-control" id="exampleFormControlInput" /><br />
-          <label for="editableInterests" class="form-label">Género</label>
+          <label for="firstName" class="form-label mb-2">Nombre</label>
+          <input type="text" class="form-control" id="firstName" formControlName="firstName"/><br />
+
+          <label for="phoneNumber" class="form-label mb-2">Contacto</label>
+          <input type="text" class="form-control" id="exampleFormControlInput" formControlName="phoneNumber"/><br />
+
+          <label for="address" class="form-label mb-2">Dirección</label>
+          <input type="text" class="form-control" id="address" formControlName="address"/><br />
+
+          <label for="sexo" class="form-label">Género</label>
           <!--region input de seleccion multiple -->
           <div
             class="combobox-control combo-sm"
@@ -24,25 +27,45 @@
             <input class="form-ghost combobox-input" id="sexo" />
           </div>
           <div class="menu menu-sm" aria-label="Sexo">
-            <button class="menu-item" type="button" data-bs-value="H">Hombre</button>
-            <button class="menu-item" type="button" data-bs-value="M">Mujer</button>
+            <button
+              class="menu-item"
+              type="button"
+              data-bs-value="H"
+              (click)="form.controls.gender.setValue('Hombre')"
+            >
+              Hombre
+            </button>
+            <button
+              class="menu-item"
+              type="button"
+              data-bs-value="M"
+              (click)="form.controls.gender.setValue('Mujer')"
+            >
+              Mujer
+            </button>
           </div>
           <!--endregion-->
         </div>
         <div class="right-form">
-          <label for="exampleFormControlInput" class="form-label mb-2">Apellido</label>
-          <input type="PhoneNumber" class="form-control" id="exampleFormControlInput" /><br />
-          <label for="exampleFormControlInput" class="form-label mb-2">Correo</label>
-          <input type="email" class="form-control" id="exampleFormControlInput" /><br />
-          <label for="exampleFormControlInput" class="form-label mb-2">Fecha de Naciemiento</label>
-          <input type="email" class="form-control" id="exampleFormControlInput" />
+          <label for="lastName" class="form-label mb-2">Apellido</label>
+          <input type="text" class="form-control" id="lastName" formControlName="lastName"/><br />
+
+          <label for="email" class="form-label mb-2">Correo</label>
+          <input type="mail" class="form-control" id="email" formControlName="email"/><br />
+
+          <label for="birthDate" class="form-label mb-2">Fecha de Naciemiento</label>
+          <input type="date" class="form-control" id="birthDate" formControlName="birthDate"/>
         </div>
 
         <div class="grid-cols-fill bottons">
-          <button type="submit" class="btn-subtle theme-primary" >Guardar</button>
-          <button type="button" class="btn-solid theme-warning" (click)="cancelar()">Cancelar</button>
+          <button type="submit" class="btn-subtle theme-primary">
+            Guardar
+          </button>
+          <button type="button" class="btn-solid theme-warning" (click)="cancelar()">
+            Cancelar
+          </button>
         </div>
-      </div>
+      </form>
     </div>
   </div>
 </main>

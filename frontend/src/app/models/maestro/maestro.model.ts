@@ -5,8 +5,8 @@ export interface Maestro {
     email : string
     phoneNumber : string
     address : string
-    birthDate : Date
-    genre : string
+    birthDate : string,
+    gender : string
     dateCreatedAt: Date
     dateUpdatedAt: Date
 }

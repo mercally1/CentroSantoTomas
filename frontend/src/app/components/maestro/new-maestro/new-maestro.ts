@@ -1,17 +1,17 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { MaestroService } from '../../../services/maestro.service';
-import { FormBuilder, Validators } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 
 type NuevoMaestro = Parameters<MaestroService['crearMaestro']>[0];
 
 @Component({
-  imports: [],
+  imports: [ReactiveFormsModule, ],
   selector: 'app-new-maestro',
-  standalone : true,
   styleUrl: './new-maestro.css',
   templateUrl: './new-maestro.html',
 })
+
 export class NewMaestro { 
   private maestroService = inject(MaestroService);
   private router = inject(Router);
@@ -23,25 +23,32 @@ export class NewMaestro {
     email: ['', [Validators.required, Validators.email]],
     address: [''],
     birthDate: ['', Validators.required],
-    genre: ['', Validators.required],
+    gender: ['', Validators.required],
   });
 
   guardar() {
-    if (this.form.invalid) {
-      alert('Revisa los campos obligatorios');
-      return;
-    }
+  const sexo = (document.getElementById('sexo') as HTMLInputElement).value.trim();
+  this.form.controls.gender.setValue(
+    sexo === 'Hombre' ? 'H' : sexo === 'Mujer' ? 'M' : ''
+  );
 
-    const maestro: NuevoMaestro = {
-      ...this.form.getRawValue(),
-      birthDate: new Date(this.form.controls.birthDate.value),
-    };
+  console.log('guardar', this.form.getRawValue(), this.form.status);
 
-    this.maestroService.crearMaestro(maestro).subscribe({
-      next: () => this.router.navigate(['/maestros']),
-      error: e => console.error('No se pudo crear el maestro', e),
-    });
+  if (this.form.invalid) {
+    const fallan = Object.entries(this.form.controls)
+      .filter(([, c]) => c.invalid)
+      .map(([nombre]) => nombre);
+    alert('Revisa: ' + fallan.join(', '));
+    return;
   }
+
+  const maestro: NuevoMaestro = this.form.getRawValue();
+
+  this.maestroService.crearMaestro(maestro).subscribe({
+    next: () => this.router.navigate(['/maestros']),
+    error: e => console.error('Respuesta de la API:', JSON.stringify(e.error, null, 2)),
+  });
+}
 
   cancelar() {
     this.router.navigate(['/maestros']);
