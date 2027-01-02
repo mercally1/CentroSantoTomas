@@ -18,12 +18,19 @@
 
           <label for="phoneNumber" class="form-label mb-2">Contacto</label>
           <input
-            type="text"
+            type="tel"
             class="form-control"
-            id="exampleFormControlInput"
+            id="phoneNumber"
             formControlName="phoneNumber"
+            placeholder="0000 0000"
+            inputmode="numeric"
+            maxlength="9"
+            (input)="formatearTelefono($event)"
             tabindex="3"
-          /><br />
+          />
+          @if (form.controls.phoneNumber.touched && form.controls.phoneNumber.invalid) {
+            <small class="text-danger">Ingresa 8 dígitos.</small>
+          } <br>
 
           <label for="address" class="form-label mb-2">Dirección</label>
           <input

@@ -16,11 +16,11 @@ export class NewMaestro {
   private maestroService = inject(MaestroService);
   private router = inject(Router);
 
-  form = inject(FormBuilder).nonNullable.group({
+    form = inject(FormBuilder).nonNullable.group({
     firstName: ['', Validators.required],
     lastName: ['', Validators.required],
-    phoneNumber: [''],
-    email: ['', [Validators.required, Validators.email]],
+    phoneNumber: ['', [Validators.required, Validators.pattern(/^[267]\d{3} \d{4}$/)]],
+    email: ['', [Validators.required, Validators.email, Validators.pattern(/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/)]],
     address: [''],
     birthDate: ['', [Validators.required, Validators.pattern(/^\d{2}\/\d{2}\/\d{4}$/)]],
     gender: ['', Validators.required],
@@ -43,9 +43,9 @@ export class NewMaestro {
   }
 
   const datos = this.form.getRawValue();
-const [dia, mes, anio] = datos.birthDate.split('/');
-const iso = `${anio}-${mes}-${dia}`;
-const fecha = new Date(iso);
+  const [dia, mes, anio] = datos.birthDate.split('/');
+  const iso = `${anio}-${mes}-${dia}`;
+  const fecha = new Date(iso);
 
 if (isNaN(fecha.getTime()) || fecha.toISOString().slice(0, 10) !== iso) {
   alert('La fecha no existe');
@@ -62,5 +62,15 @@ const maestro: NuevoMaestro = { ...datos, birthDate: iso };
 
   cancelar() {
     this.router.navigate(['/maestros']);
+  }
+
+    formatearTelefono(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const numeros = input.value.replace(/\D/g, '').slice(0, 8);
+    const telefono = numeros.length > 4
+      ? `${numeros.slice(0, 4)} ${numeros.slice(4)}`
+      : numeros;
+
+    this.form.controls.phoneNumber.setValue(telefono);
   }
 }
