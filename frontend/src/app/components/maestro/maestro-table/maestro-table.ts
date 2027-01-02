@@ -60,4 +60,8 @@ export class MaestroTable {
     });
   }
   //#endregion
+
+    actualizar(id: number) {
+    this.router.navigate(['/maestros/editar', id]);
+  }
 }

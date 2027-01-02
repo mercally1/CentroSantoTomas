@@ -32,4 +32,7 @@ export const routes: Routes = [
         path: 'maestros/nuevo',
         component: NewMaestro   
     },
+    {   path: 'maestros/editar/:id', 
+        component: NewMaestro 
+    },
 ];

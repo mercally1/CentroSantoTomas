@@ -21,5 +21,9 @@ export class MaestroService{
                                         'phoneNumber' | 'address' | 'birthDate' | 'gender'>) {
                                             return this.http.post<Maestro>(this.apiUrl, datos)
                                         }
+
+    actualizarMaestro(id: number, datos: Parameters<MaestroService['crearMaestro']>[0]) {
+    return this.http.put(`${this.apiUrl}${id}`, datos);
+    }
                                         
 }
