@@ -1,5 +1,5 @@
-import { Component, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, inject, signal } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import { MaestroService } from '../../../services/maestro.service';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 
@@ -15,6 +15,8 @@ type NuevoMaestro = Parameters<MaestroService['crearMaestro']>[0];
 export class NewMaestro { 
   private maestroService = inject(MaestroService);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
+  protected readonly isEditMode = signal(!!this.route.snapshot.paramMap.get('id'));
 
     form = inject(FormBuilder).nonNullable.group({
     firstName: ['', Validators.required],

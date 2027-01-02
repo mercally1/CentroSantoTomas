@@ -1,8 +1,13 @@
 <main>
   <div>
     <header class="titulo">
-      <h2>Ingreso de nuevo maestro</h2>
-      <p>Completa los datos para registrarlo en el centro escolar.</p>
+      @if (isEditMode()) {
+  <h2 class="update mb-3">Actualizar Maestro</h2>
+  <p>Modifica los datos que necesites y guarda los cambios.</p>
+} @else {
+  <h2 class="new mb-3">Ingresar nuevo Maestro</h2>
+  <p>Completa los datos para registrarlo en el centro escolar.</p>
+}
     </header>
     <div>
       <form class="grid grid-cols-2 teacher-form form" [formGroup]="form" (ngSubmit)="guardar()">
