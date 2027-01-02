@@ -45,3 +45,20 @@
 button {
   margin-right: 20px;
 }
+
+.combo-sm {
+  max-width: 200px;
+  min-height: 32px;
+  font-size: 0.875rem;
+}
+
+.menu.menu-sm {
+  width: 200px;
+  min-width: 0;
+  overflow-x: hidden;
+  font-size: 0.875rem;
+}
+
+.menu-sm .menu-item {
+  padding: 0.25rem 0.75rem;
+}

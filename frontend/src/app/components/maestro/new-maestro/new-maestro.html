@@ -16,16 +16,16 @@
           <label for="editableInterests" class="form-label">Género</label>
           <!--region input de seleccion multiple -->
           <div
-            class="combobox-control"
+            class="combobox-control combo-sm"
             data-bs-toggle="combobox"
-            data-bs-name="interests"
+            data-bs-name="sexo"
             data-bs-multiple="false"
           >
-            <input class="form-ghost combobox-input" id="editableInterests" />
+            <input class="form-ghost combobox-input" id="sexo" />
           </div>
-          <div class="menu" aria-label="Interests">
-            <button class="menu-item" type="button" data-bs-value="design">Hombre</button>
-            <button class="menu-item" type="button" data-bs-value="art,music">Mujer</button>
+          <div class="menu menu-sm" aria-label="Sexo">
+            <button class="menu-item" type="button" data-bs-value="H">Hombre</button>
+            <button class="menu-item" type="button" data-bs-value="M">Mujer</button>
           </div>
           <!--endregion-->
         </div>
@@ -40,7 +40,7 @@
 
         <div class="grid-cols-fill bottons">
           <button type="submit" class="btn-subtle theme-primary">Guardar</button>
-          <button type="button" class="btn-subtle theme-warning">Cancelar</button>
+          <button type="button" class="btn-solid theme-warning">Cancelar</button>
         </div>
       </div>
     </div>
