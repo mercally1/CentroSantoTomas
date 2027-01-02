@@ -75,4 +75,22 @@ const maestro: NuevoMaestro = { ...datos, birthDate: iso };
 
     this.form.controls.phoneNumber.setValue(telefono);
   }
+
+  constructor() {
+  const idMaestro = Number(this.route.snapshot.paramMap.get('id'));
+  if (!idMaestro) return;
+
+  this.maestroService.obtenerPorId(idMaestro).subscribe({
+    next: m => {
+      console.log('maestro recibido', m);
+      this.form.patchValue({
+        ...m,
+        birthDate: String(m.birthDate).slice(0, 10).split('-').reverse().join('/'),
+      });
+      (document.getElementById('sexo') as HTMLInputElement).value =
+        m.gender === 'H' ? 'Hombre' : m.gender === 'M' ? 'Mujer' : '';
+    },
+    error: e => console.error('No se pudo cargar el maestro', e),
+  });
+}
 }
