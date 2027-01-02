@@ -28,12 +28,7 @@ namespace CentroSantoTomas.Application.Dtos.Maestro
 		public DateTime BirthDate { get; set; }
 
 		[Required]
-		[MaxLength(10)]
 		public string Gender { get; set; } = string.Empty;
-
-		[Required]
-		[MaxLength(50)]
-		public string AssignedSubject { get; set; } = string.Empty;
 
 		public DateTime DateCreatedAt { get; set; } = DateTime.Now;
 
