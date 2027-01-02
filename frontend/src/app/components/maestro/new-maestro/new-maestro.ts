@@ -1,7 +1,9 @@
 import { Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { MaestroService } from '../../../services/maestro.service';
+import { FormBuilder, Validators } from '@angular/forms';
 
-type NuevoMaestro = Parameters<MaestroService['crear']>[0];
+type NuevoMaestro = Parameters<MaestroService['crearMaestro']>[0];
 
 @Component({
   imports: [],
@@ -12,15 +14,36 @@ type NuevoMaestro = Parameters<MaestroService['crear']>[0];
 })
 export class NewMaestro { 
   private maestroService = inject(MaestroService);
+  private router = inject(Router);
 
-  mostrarForm = false;
-
-crearMaestro(maestro: NuevoMaestro) {
-  this.maestroService['crear'](maestro).subscribe({
-    next: () => {
-      this.mostrarForm = false;
-    },
-    error: (e: unknown) => console.error('No se pudo crear el maestro', e),
+  form = inject(FormBuilder).nonNullable.group({
+    firstName: ['', Validators.required],
+    lastName: ['', Validators.required],
+    phoneNumber: [''],
+    email: ['', [Validators.required, Validators.email]],
+    address: [''],
+    birthDate: ['', Validators.required],
+    genre: ['', Validators.required],
   });
-}
+
+  guardar() {
+    if (this.form.invalid) {
+      alert('Revisa los campos obligatorios');
+      return;
+    }
+
+    const maestro: NuevoMaestro = {
+      ...this.form.getRawValue(),
+      birthDate: new Date(this.form.controls.birthDate.value),
+    };
+
+    this.maestroService.crearMaestro(maestro).subscribe({
+      next: () => this.router.navigate(['/maestros']),
+      error: e => console.error('No se pudo crear el maestro', e),
+    });
+  }
+
+  cancelar() {
+    this.router.navigate(['/maestros']);
+  }
 }
