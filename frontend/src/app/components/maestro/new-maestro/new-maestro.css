@@ -27,7 +27,6 @@
 }
 
 .teacher-form {
-    display: flex;
     width: 50%;
     gap: 20px;
     padding: 2em;
@@ -37,4 +36,7 @@
 .form {
     border-radius: 2%;
     border: #1e293b solid;
+}
+
+.bottons {
 }

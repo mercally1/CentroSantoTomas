@@ -2,7 +2,7 @@
     <h1>Alumnos de Santo Tomás</h1>
     <div>
     <button type="button"
-            class="btn-create btn btn-primary mb-3"
+            class="btn-create btn-solid theme-info mb-3"
             routerLink="/alumnos/nuevo">
       Nuevo alumno
     </button>
@@ -26,7 +26,7 @@
     <td>
       <div class="acciones d-flex">
           <button
-      class="btn btn-primary btn-sm"
+      class="btn-solid theme-primary btn-sm"
       (click)="mostrarDetalle(alumno.idAlumno)">
       {{alumnoSeleccionado() === alumno.idAlumno
       ? 'Ocultar' : 'Ver'}}
@@ -34,14 +34,14 @@
        
           <button
           type="button"
-          class="btn btn-primary btn-sm"
+          class="btn-solid theme-warning btn-sm"
            (click)="irAEditar(alumno.idAlumno)">      
           Editar
         </button>
         
           <button
           type="button"
-          class="btn btn-outline-danger btn-sm"
+          class="btn-solid theme-danger btn-sm"
           (click)="eliminarAlumno(alumno.idAlumno)">
           Eliminar
         </button>

@@ -4,38 +4,44 @@
       <h2>Ingreso de nuevo maestro</h2>
       <p>Completa los datos para registrarlo en el centro escolar.</p>
     </header>
+    <div>
+      <div class="grid grid-cols-2 teacher-form form">
+        <div>
+          <label for="exampleFormControlInput" class="form-label mb-2">Nombre</label>
+          <input type="firstName" class="form-control" id="exampleFormControlInput" /><br />
+          <label for="exampleFormControlInput" class="form-label mb-2">Contacto</label>
+          <input type="lastName" class="form-control" id="exampleFormControlInput" /><br />
+          <label for="exampleFormControlInput" class="form-label mb-2">Dirección</label>
+          <input type="email" class="form-control" id="exampleFormControlInput" /><br />
+          <label for="editableInterests" class="form-label">Género</label>
+          <!--region input de seleccion multiple -->
+          <div
+            class="combobox-control"
+            data-bs-toggle="combobox"
+            data-bs-name="interests"
+            data-bs-multiple="false"
+          >
+            <input class="form-ghost combobox-input" id="editableInterests" />
+          </div>
+          <div class="menu" aria-label="Interests">
+            <button class="menu-item" type="button" data-bs-value="design">Hombre</button>
+            <button class="menu-item" type="button" data-bs-value="art,music">Mujer</button>
+          </div>
+          <!--endregion-->
+        </div>
+        <div class="right-form">
+          <label for="exampleFormControlInput" class="form-label mb-2">Apellido</label>
+          <input type="PhoneNumber" class="form-control" id="exampleFormControlInput" /><br />
+          <label for="exampleFormControlInput" class="form-label mb-2">Correo</label>
+          <input type="email" class="form-control" id="exampleFormControlInput" /><br />
+          <label for="exampleFormControlInput" class="form-label mb-2">Fecha de Naciemiento</label>
+          <input type="email" class="form-control" id="exampleFormControlInput" />
+        </div>
 
-    <div class="teacher-form form">
-      <div class="left-form">
-        <label for="exampleFormControlInput" class="form-label mb-2">Nombre</label>
-        <input type="firstName" class="form-control" id="exampleFormControlInput" /><br />
-        <label for="exampleFormControlInput" class="form-label mb-2">Contacto</label>
-        <input type="lastName" class="form-control" id="exampleFormControlInput" /><br />
-        <label for="exampleFormControlInput" class="form-label mb-2">Dirección</label>
-        <input type="email" class="form-control" id="exampleFormControlInput" /><br />
-        <label for="editableInterests" class="form-label">Interests</label>
-        <!--region input de seleccion multiple --> 
-        <div
-          class="combobox-control"
-          data-bs-toggle="combobox"
-          data-bs-name="interests"
-          data-bs-multiple="false"
-        >
-          <input class="form-ghost combobox-input" id="editableInterests" />
+        <div class="grid-cols-fill">
+          <button type="button" class="btn-solid theme-primary">Guardar</button>
+          <button type="button" class="btn-solid theme-secondary"></button>
         </div>
-        <div class="menu" aria-label="Interests">
-          <button class="menu-item" type="button" data-bs-value="design">Hombre</button>
-          <button class="menu-item" type="button" data-bs-value="art,music">Mujer</button>
-        </div>
-        <!--endregion-->
-      </div>
-      <div class="right-form">
-        <label for="exampleFormControlInput" class="form-label mb-2">Apellido</label>
-        <input type="PhoneNumber" class="form-control" id="exampleFormControlInput" /><br />
-        <label for="exampleFormControlInput" class="form-label mb-2">Correo</label>
-        <input type="email" class="form-control" id="exampleFormControlInput" /><br />
-        <label for="exampleFormControlInput" class="form-label mb-2">Fecha de Naciemiento</label>
-        <input type="email" class="form-control" id="exampleFormControlInput" />
       </div>
     </div>
   </div>
