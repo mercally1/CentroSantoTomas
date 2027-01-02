@@ -22,7 +22,7 @@ export class NewMaestro {
     phoneNumber: [''],
     email: ['', [Validators.required, Validators.email]],
     address: [''],
-    birthDate: ['', Validators.required],
+    birthDate: ['', [Validators.required, Validators.pattern(/^\d{2}\/\d{2}\/\d{4}$/)]],
     gender: ['', Validators.required],
   });
 
@@ -42,7 +42,17 @@ export class NewMaestro {
     return;
   }
 
-  const maestro: NuevoMaestro = this.form.getRawValue();
+  const datos = this.form.getRawValue();
+const [dia, mes, anio] = datos.birthDate.split('/');
+const iso = `${anio}-${mes}-${dia}`;
+const fecha = new Date(iso);
+
+if (isNaN(fecha.getTime()) || fecha.toISOString().slice(0, 10) !== iso) {
+  alert('La fecha no existe');
+  return;
+}
+
+const maestro: NuevoMaestro = { ...datos, birthDate: iso };
 
   this.maestroService.crearMaestro(maestro).subscribe({
     next: () => this.router.navigate(['/maestros']),

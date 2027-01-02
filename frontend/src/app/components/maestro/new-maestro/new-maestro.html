@@ -8,13 +8,31 @@
       <form class="grid grid-cols-2 teacher-form form" [formGroup]="form" (ngSubmit)="guardar()">
         <div>
           <label for="firstName" class="form-label mb-2">Nombre</label>
-          <input type="text" class="form-control" id="firstName" formControlName="firstName" tabindex="1"/><br />
+          <input
+            type="text"
+            class="form-control"
+            id="firstName"
+            formControlName="firstName"
+            tabindex="1"
+          /><br />
 
           <label for="phoneNumber" class="form-label mb-2">Contacto</label>
-          <input type="text" class="form-control" id="exampleFormControlInput" formControlName="phoneNumber" tabindex="3"/><br />
+          <input
+            type="text"
+            class="form-control"
+            id="exampleFormControlInput"
+            formControlName="phoneNumber"
+            tabindex="3"
+          /><br />
 
           <label for="address" class="form-label mb-2">Dirección</label>
-          <input type="text" class="form-control" id="address" formControlName="address" tabindex="5"/><br />
+          <input
+            type="text"
+            class="form-control"
+            id="address"
+            formControlName="address"
+            tabindex="5"
+          /><br />
 
           <label for="sexo" class="form-label">Género</label>
           <!--region input de seleccion multiple -->
@@ -24,7 +42,7 @@
             data-bs-name="sexo"
             data-bs-multiple="false"
           >
-            <input class="form-ghost combobox-input" id="sexo" tabindex="7"/>
+            <input class="form-ghost combobox-input" id="sexo" tabindex="7" />
           </div>
           <div class="menu menu-sm" aria-label="Sexo">
             <button
@@ -49,19 +67,37 @@
 
         <div class="right-form">
           <label for="lastName" class="form-label mb-2">Apellido</label>
-          <input type="text" class="form-control" id="lastName" formControlName="lastName" tabindex="2"/><br />
+          <input
+            type="text"
+            class="form-control"
+            id="lastName"
+            formControlName="lastName"
+            tabindex="2"
+          /><br />
 
           <label for="email" class="form-label mb-2">Correo</label>
-          <input type="mail" class="form-control" id="email" formControlName="email" tabindex="4"/><br />
+          <input
+            type="mail"
+            class="form-control"
+            id="email"
+            formControlName="email"
+            tabindex="4"
+          /><br />
 
           <label for="birthDate" class="form-label mb-2">Fecha de Naciemiento</label>
-          <input type="date" class="form-control" id="birthDate" formControlName="birthDate" tabindex="6"/>
+          <input
+            type="text"
+            class="form-control"
+            id="birthDate"
+            formControlName="birthDate"
+            placeholder="dd/mm/yyyy"
+            maxlength="10"
+            tabindex="6"
+          />
         </div>
 
         <div class="grid-cols-fill bottons">
-          <button type="submit" class="btn-subtle theme-primary" tabindex="8">
-            Guardar
-          </button>
+          <button type="submit" class="btn-subtle theme-primary" tabindex="8">Guardar</button>
           <button type="button" class="btn-solid theme-warning" (click)="cancelar()" tabindex="9">
             Cancelar
           </button>
