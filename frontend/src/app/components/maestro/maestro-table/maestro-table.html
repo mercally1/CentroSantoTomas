@@ -2,7 +2,7 @@
   <h1>PLANILLA DE MAESTROS</h1>
  <div>
     <button type="button"
-            class="btn-create btn btn-primary mb-3"
+            class="btn-create btn-solid theme-primary mb-3"
             routerLink="/maestros/nuevo">
       Nuevo Maestro
     </button>
@@ -29,7 +29,7 @@
             <td>{{ maestro.phoneNumber }}</td>
             <td>
               <div class="acciones d-flex gap-2">
-                <button type="button" class="btn btn-light" (click)="verDetalle(maestro)">
+                <button type="button" class="btn-solid theme-warning" (click)="verDetalle(maestro)">
                   Ver
                 </button>
               </div>
@@ -58,11 +58,11 @@
           </article>
         </div>
         <div class="buttons-modal">
-          <button type="button" class="btn btn-outline-secondary" (click)="cerrarDetalle()">
+          <button type="button" class="btn-subtle theme-info" (click)="cerrarDetalle()">
             Cerrar
           </button>
-          <button type="button" class="btn modal btn-primary">Actualizar</button>
-          <button type="button" class="btn modal btn-danger">Borrar</button>
+          <button type="button" class="modal btn-subtle theme-primary">Actualizar</button>
+          <button type="button" class="modal btn-subtle theme-danger">Borrar</button>
         </div>
       </div>
     </div>

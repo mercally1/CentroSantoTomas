@@ -57,7 +57,7 @@
         }
 
         <div class="btn-create d-flex gap-2">
-          <button type="submit" class="btn-solid theme-primary" [disabled]="guardando()">
+          <button type="submit" class="btn-subtle theme-primary" [disabled]="guardando()">
            @if (guardando()) {
         <span>Guardando...</span>
       } @else {
@@ -66,7 +66,7 @@
           </button>
 
           @if (!guardando()) {
-            <button routerLink="/alumnos" class="btn btn-outline-secondary">Cancelar</button>
+            <button routerLink="/alumnos" class="btn-subtle theme-warning">Cancelar</button>
           }
         </div>
       </fieldset>
